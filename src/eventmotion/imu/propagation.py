@@ -1,0 +1,76 @@
+"""Inertial error-state propagation for the 18-dimensional filter state.
+
+State: position ``p`` and velocity ``v`` (world, z up), orientation ``R`` (IMU to world),
+accelerometer bias ``ba``, gyroscope bias ``bg`` and scaled plane normal ``m`` (camera frame).
+Error order: ``dp, dv, dtheta, dba, dbg, dm``.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+from numba import njit
+
+from eventmotion.geometry.so3 import skew, so3_exp
+
+GRAVITY = 9.81
+P, V, TH, BA, BG, M = (slice(3 * i, 3 * i + 3) for i in range(6))
+
+
+@njit(cache=True)
+def propagate_state(p, v, R, ba, bg, m, acc, gyr, dt, R_ci, use_plane):
+    """One nominal-state step with zero-order-hold IMU samples."""
+    a = R @ (acc - ba)
+    a[2] -= GRAVITY
+    w = gyr - bg
+    if use_plane:
+        wc, vc = R_ci @ w, R_ci @ (R.T @ v)
+        m = m + dt * (np.cross(m, wc) + m * (m @ vc))
+    return p + v * dt + 0.5 * a * dt * dt, v + a * dt, R @ so3_exp(w * dt), m
+
+
+@njit(cache=True)
+def transition(v, R, ba, bg, m, acc, gyr, dt, R_ci):
+    """Discrete error-state transition matrix (first order in ``dt``)."""
+    F = np.eye(18)
+    w = gyr - bg
+    wc, Rcw = R_ci @ w, R_ci @ R.T
+    vb = R.T @ v
+    vc = R_ci @ vb
+    I = np.eye(3)
+    F[0:3, 3:6] = dt * I
+    F[3:6, 6:9] = -dt * (R @ skew(acc - ba))
+    F[3:6, 9:12] = -dt * R
+    F[6:9, 6:9] = so3_exp(-w * dt)
+    F[6:9, 12:15] = -dt * I
+    F[15:18, 15:18] = I + dt * (-skew(wc) + (m @ vc) * I + np.outer(m, vc))
+    mm = np.outer(m, m)
+    F[15:18, 3:6] = dt * (mm @ Rcw)
+    F[15:18, 6:9] = dt * (mm @ (R_ci @ skew(vb)))
+    F[15:18, 12:15] = -dt * (skew(m) @ R_ci)
+    return F
+
+
+@njit(cache=True)
+def process_noise(dt, q):
+    """Diagonal discrete process noise; ``q = (acc, gyr, acc bias, gyr bias, plane)`` densities."""
+    Q = np.zeros((18, 18))
+    for k in range(3):
+        Q[k, k] = q[0] ** 2 * dt**3 / 3
+        Q[3 + k, 3 + k] = q[0] ** 2 * dt
+        Q[k, 3 + k] = Q[3 + k, k] = q[0] ** 2 * dt**2 / 2
+        Q[6 + k, 6 + k] = q[1] ** 2 * dt
+        Q[9 + k, 9 + k] = q[2] ** 2 * dt
+        Q[12 + k, 12 + k] = q[3] ** 2 * dt
+        Q[15 + k, 15 + k] = q[4] ** 2 * dt
+    return Q
+
+
+def preprocess_imu(t: np.ndarray, acc: np.ndarray, gyr: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Drop non-finite samples, sort and remove duplicate timestamps."""
+    t, acc, gyr = np.asarray(t, float), np.asarray(acc, float), np.asarray(gyr, float)
+    if not (len(t) == len(acc) == len(gyr)) or acc.shape[1:] != (3,) or gyr.shape[1:] != (3,):
+        raise ValueError("IMU arrays must be (N,), (N, 3), (N, 3)")
+    ok = np.isfinite(t) & np.isfinite(acc).all(1) & np.isfinite(gyr).all(1)
+    t, acc, gyr = t[ok], acc[ok], gyr[ok]
+    t, i = np.unique(t, return_index=True)
+    return t, acc[i], gyr[i]
