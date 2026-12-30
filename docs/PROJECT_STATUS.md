@@ -23,6 +23,7 @@ Version 1.0.0, 30 December 2026.
 | Level 2 of `reproducibility.md` (download, conversion, nominal runs of indoor flying 2) | checksums identical; all 54 estimator runs within 0.0003 % of the frozen velocity error, on the same machine type |
 | GitHub Actions | **not confirmed.** Runs had been queued without a runner since 18:45 UTC on 30 December 2026. The steps of the workflow were run by hand instead (first row). Current state: [Actions page](https://github.com/saeedzns/EventMotion/actions) |
 | Container image | `Dockerfile` provided, **not built**: no Docker daemon in the development environment |
+| Tag and GitHub release `v1.0.0` | **not published**: the development session has no permission for tags or releases. The owner can create them from `main` with `RELEASE_NOTES_v1.0.0.md` |
 
 ## Branches
 

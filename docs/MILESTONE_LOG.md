@@ -51,4 +51,4 @@ All work was done by an AI assistant following the owner's written brief. Times 
 * **Outstanding:** all learning activities of the owner.
 
 ## M11 Final verification and publication
-* **Work:** audit (`FINAL_AUDIT.md`), test of a fresh clone, merge into `main`, release. **Result:** see `PROJECT_STATUS.md`.
+* **Work:** audit (`FINAL_AUDIT.md`), test of a fresh clone, merge into `main`. **Blocked:** tag and GitHub release (no permission), CI confirmation (runs queued). **Result:** see `PROJECT_STATUS.md`.
