@@ -33,3 +33,7 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "NPY"]
 ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"dashboard/pages/*" = ["E501"]  # prose captions
+"experiments/make_figures.py" = ["E501"]

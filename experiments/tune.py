@@ -11,6 +11,8 @@ noise settings, each model keeping its own best draw. M4 draws its adaptation st
 This stage scores the three nominal phases plus three degraded versions of the development recordings (perturbation
 seeds 10 to 12, never used in the evaluation), because settings tuned on clean data alone proved brittle.
 
+The two best front ends go through the ``models`` stage; the one with the better M3 score is used for every model.
+
 Objective: mean of log(velocity RMSE / RMS reference speed); each run is capped at 10, which is also the value of
 diverged runs.
 """
@@ -104,6 +106,7 @@ def main() -> None:
     ap.add_argument("--stage", choices=["frontend", "models"], required=True)
     ap.add_argument("--frontend", type=json.loads, help="JSON front-end choice for the models stage")
     ap.add_argument("--draws", type=int, default=120)
+    ap.add_argument("--tag", default="", help="suffix of the output files, e.g. _lk_voxel")
     a = ap.parse_args()
     out = ROOT / "results" / "exploratory"
     names = dev_sequences()
@@ -123,7 +126,7 @@ def main() -> None:
         grid = {m: [(m, g if m == "M4" else {k: v for k, v in g.items() if k != "beta"}) for g in dr] for m in MODELS}
         jobs = [(n, fe, a.cache, refs, p, grid[m]) for n in names for p in NOMINAL + DEGRADED for m in MODELS]
         df = pd.DataFrame(sum(ex.map(job, jobs), []))
-        df.to_csv(out / "tuning_models.csv", index=False)
+        df.to_csv(out / f"tuning_models{a.tag}.csv", index=False)
         sel = {}
         for m, d in df.groupby("model"):
             s = d.groupby("draw").score.agg(["mean", "std"]).sort_values("mean")
@@ -132,7 +135,7 @@ def main() -> None:
             by = d[d.draw == i].groupby("condition").score.mean().round(2).to_dict()
             print(m, sel[m], by, "sd over runs", round(float(s["std"].iloc[0]), 3))
             print("   best five:", s["mean"].head(5).round(3).tolist(), "median:", round(float(s["mean"].median()), 3))
-        (out / "tuning_selection.json").write_text(json.dumps(
+        (out / f"tuning_selection{a.tag}.json").write_text(json.dumps(
             {"frontend": fe, "refs": refs, "models": sel, "base": BASE, "draws": a.draws,
              "scored_on": NOMINAL + DEGRADED, "development_sequences": names}, indent=1) + "\n")
 
