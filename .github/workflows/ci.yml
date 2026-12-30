@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [main, research/eventmotion-development]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev,dashboard]"
+      - name: Lint
+        run: ruff check .
+      - name: Tests (mathematics, data, estimators, frozen results, documentation, dashboard)
+        run: pytest -n auto
+      - name: Lightweight end-to-end experiment on synthetic data
+        run: python experiments/smoke_test.py

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below, and cite the MVSEC dataset (Zhu et al. 2018) when using the results.
+title: "EventMotion: Uncertainty-Aware Event-Based Egomotion Estimation and Adaptive Visual-Inertial Sensor Fusion Under Resource Constraints"
+type: software
+authors:
+  - family-names: Zohoorian
+    given-names: Saeed
+version: 1.0.0
+date-released: 2026-12-30
+license: MIT
+repository-code: "https://github.com/saeedzns/EventMotion"

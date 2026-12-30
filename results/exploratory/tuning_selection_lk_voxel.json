@@ -1,0 +1,137 @@
+{
+ "frontend": {
+  "method": "lk_voxel",
+  "window": 0.08
+ },
+ "refs": [
+  252.0,
+  8.70728647461102,
+  0.9201680672268907,
+  0.75,
+  13.245721128015386
+ ],
+ "models": {
+  "IAE": {
+   "sigma_flow": 240.0,
+   "acc_noise": 0.1,
+   "plane_walk": 0.1,
+   "gyr_noise": 0.003,
+   "acc_bias_walk": 0.01,
+   "plane_tau": 1000000.0,
+   "max_rejects": 25,
+   "score": -0.6980066446308179,
+   "draw": 112
+  },
+  "M1": {
+   "sigma_flow": 120.0,
+   "acc_noise": 0.1,
+   "plane_walk": 0.03,
+   "gyr_noise": 0.01,
+   "acc_bias_walk": 0.05,
+   "plane_tau": 1000000.0,
+   "max_rejects": 10,
+   "score": -0.3067355586713105,
+   "draw": 30
+  },
+  "M2": {
+   "sigma_flow": 60.0,
+   "acc_noise": 0.05,
+   "plane_walk": 0.1,
+   "gyr_noise": 0.03,
+   "acc_bias_walk": 0.001,
+   "plane_tau": 1000000.0,
+   "max_rejects": 25,
+   "score": -0.5144158437233454,
+   "draw": 60
+  },
+  "M3": {
+   "sigma_flow": 120.0,
+   "acc_noise": 0.1,
+   "plane_walk": 0.03,
+   "gyr_noise": 0.01,
+   "acc_bias_walk": 0.05,
+   "plane_tau": 1000000.0,
+   "max_rejects": 10,
+   "score": -0.39852335932646027,
+   "draw": 30
+  },
+  "M4": {
+   "sigma_flow": 30.0,
+   "acc_noise": 0.05,
+   "plane_walk": 0.03,
+   "gyr_noise": 0.003,
+   "acc_bias_walk": 0.001,
+   "plane_tau": 1000000.0,
+   "max_rejects": 25,
+   "beta": 0.5,
+   "score": -0.8048503345113147,
+   "draw": 5
+  }
+ },
+ "base": {
+  "acc_noise": 0.1,
+  "gyr_noise": 0.003,
+  "acc_bias_walk": 0.01,
+  "gyr_bias_walk": 0.0002,
+  "plane_walk": 1.0,
+  "plane_tau": 1000000.0,
+  "init_std": [
+   0.001,
+   0.1,
+   0.05,
+   0.5,
+   0.01,
+   0.8
+  ],
+  "init_inv_depth": 0.7
+ },
+ "draws": 120,
+ "scored_on": [
+  [
+   0.0,
+   {},
+   0
+  ],
+  [
+   0.3333333333333333,
+   {},
+   0
+  ],
+  [
+   0.6666666666666666,
+   {},
+   0
+  ],
+  [
+   0.0,
+   {
+    "keep": 0.25
+   },
+   10
+  ],
+  [
+   0.0,
+   {
+    "noise_rate": 5.0
+   },
+   11
+  ],
+  [
+   0.0,
+   {
+    "burst": {
+     "period": 8.0,
+     "length": 3.0,
+     "first": 3.0,
+     "keep": 0.05,
+     "noise_rate": 5.0
+    }
+   },
+   12
+  ]
+ ],
+ "development_sequences": [
+  "indoor_flying4",
+  "indoor_flying1"
+ ]
+}

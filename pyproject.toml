@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eventmotion"
+version = "1.0.0"
+description = "Uncertainty-aware event-based egomotion estimation and adaptive visual-inertial sensor fusion"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Saeed Zohoorian" }]
+dependencies = [
+  "numpy>=1.26", "scipy>=1.11", "pandas>=2.1", "numba>=0.59",
+  "opencv-python-headless>=4.8", "PyYAML>=6", "matplotlib>=3.8", "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.35", "plotly>=5.20"]
+dev = ["pytest>=8", "pytest-xdist>=3", "ruff>=0.5"]
+docs = ["python-pptx>=1.0", "pillow>=10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 121
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"dashboard/pages/*" = ["E501"]  # prose captions
+"experiments/make_figures.py" = ["E501"]
+"scripts/build_pdf.py" = ["E501"]
+"scripts/update_numbers.py" = ["E501"]
+"scripts/build_media.py" = ["E501"]
+"scripts/build_demo_video.py" = ["E501"]
