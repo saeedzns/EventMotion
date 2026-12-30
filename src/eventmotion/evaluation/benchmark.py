@@ -16,7 +16,13 @@ import numpy as np
 from eventmotion.datasets.mvsec import load_calibration, load_sequence
 from eventmotion.datasets.sequence import GroundTruth, Sequence
 from eventmotion.evaluation.metrics import evaluate, recovery_time
-from eventmotion.events.preprocessing import add_noise_events, jitter_timestamps, subsample
+from eventmotion.events.preprocessing import (
+    add_noise_events,
+    jitter_timestamps,
+    merge_events,
+    poisson_events,
+    subsample,
+)
 from eventmotion.fusion.eskf import FusionConfig, Trajectory
 from eventmotion.fusion.models import run_model
 from eventmotion.optical_flow.frontend import FrontendConfig, VisualMeasurements, run_frontend
@@ -89,8 +95,11 @@ def get_sequence(name: str) -> Sequence:
 
 
 def perturb_events(seq: Sequence, spec: dict[str, float], seed: int) -> Sequence:
-    """Apply event-stream perturbations: ``keep``, ``noise_rate`` (Hz/pixel), ``jitter`` (s)."""
-    if unknown := set(spec) - {"keep", "noise_rate", "jitter"}:
+    """Apply event-stream perturbations: ``keep``, ``noise_rate`` (Hz/pixel), ``jitter`` (s), ``burst``.
+
+    ``burst`` = ``{period, length, first, keep, noise_rate}`` degrades the stream only during periodic intervals.
+    """
+    if unknown := set(spec) - {"keep", "noise_rate", "jitter", "burst"}:
         raise KeyError(f"unknown event perturbation {sorted(unknown)}")
     rng = np.random.default_rng([seed, zlib.crc32(seq.name.encode())])
     ev = seq.events
@@ -100,6 +109,16 @@ def perturb_events(seq: Sequence, spec: dict[str, float], seed: int) -> Sequence
         ev = add_noise_events(ev, spec["noise_rate"], seq.camera.width, seq.camera.height, rng)
     if "jitter" in spec:
         ev = jitter_timestamps(ev, spec["jitter"], rng)
+    if "burst" in spec:
+        b = spec["burst"]
+        start = ev.t[0] + b["first"]
+
+        def inside(t):
+            return (t >= start) & ((t - start) % b["period"] < b["length"])
+
+        noise = poisson_events(b["noise_rate"], seq.camera.width, seq.camera.height, ev.t[0], ev.t[-1], rng)
+        thinned = ev[~inside(ev.t) | (rng.random(len(ev)) < b["keep"])]
+        ev = merge_events(thinned, noise[inside(noise.t)])
     return replace(seq, events=ev)
 
 

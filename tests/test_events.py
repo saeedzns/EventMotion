@@ -95,3 +95,30 @@ def test_perturbations_are_seeded_and_ordered():
         subsample(ev, 0.0, np.random.default_rng(0))
     t, r = event_rate(ev, 0.1)
     assert r.mean() == pytest.approx(2000, rel=0.15) and len(t) == len(r)
+
+
+def test_burst_perturbation_only_touches_degraded_intervals():
+    from types import SimpleNamespace
+
+    from eventmotion.evaluation import benchmark as bm
+
+    rng = np.random.default_rng(0)
+    n = 40_000
+    t = np.sort(rng.uniform(0, 10, n))
+    t[0] = 0.0
+    ev = Events(t, rng.integers(0, 40, n), rng.integers(0, 30, n), rng.integers(0, 2, n))
+    spec = {"burst": {"period": 4.0, "length": 1.0, "first": 2.0, "keep": 0.1, "noise_rate": 1.0}}
+    seq = SimpleNamespace(events=ev, name="x", camera=SimpleNamespace(width=40, height=30))
+    bm_replace, bm.replace = bm.replace, lambda s, events: SimpleNamespace(events=events)
+    try:
+        out = bm.perturb_events(seq, spec, 0).events
+    finally:
+        bm.replace = bm_replace
+
+    def count(e, a, b):
+        return int(((e.t >= a) & (e.t < b)).sum())
+
+    assert np.all(np.diff(out.t) >= 0)
+    assert count(out, 0, 2) == count(ev, 0, 2) and count(out, 3, 6) == count(ev, 3, 6)
+    expected = 0.1 * count(ev, 2, 3) + 40 * 30
+    assert abs(count(out, 2, 3) - expected) < 6 * np.sqrt(expected)

@@ -122,21 +122,30 @@ def subsample(ev: Events, keep_fraction: float, rng: np.random.Generator) -> Eve
     return ev if keep_fraction == 1 else ev[rng.random(len(ev)) < keep_fraction]
 
 
+def merge_events(a: Events, b: Events) -> Events:
+    """Time-ordered union of two event streams."""
+    t = np.concatenate([a.t, b.t])
+    o = np.argsort(t, kind="stable")
+    return Events(t[o], *(np.concatenate([getattr(a, k), getattr(b, k).astype(getattr(a, k).dtype)])[o] for k in "xyp"))
+
+
+def poisson_events(
+    rate_per_pixel: float, width: int, height: int, t0: float, t1: float, rng: np.random.Generator
+) -> Events:
+    """Spatially uniform Poisson background activity (events / pixel / s), sorted by time."""
+    n = rng.poisson(rate_per_pixel * width * height * (t1 - t0))
+    t = rng.uniform(t0, t1, n)
+    o = np.argsort(t, kind="stable")
+    return Events(t[o], *(rng.integers(0, m, n)[o] for m in (width, height, 2)))
+
+
 def add_noise_events(
     ev: Events, rate_per_pixel: float, width: int, height: int, rng: np.random.Generator
 ) -> Events:
-    """Add spatially uniform Poisson background activity (events / pixel / s)."""
+    """Add background activity over the whole duration of ``ev``."""
     if rate_per_pixel <= 0 or len(ev) < 2:
         return ev
-    n = rng.poisson(rate_per_pixel * width * height * (ev.t[-1] - ev.t[0]))
-    t = np.concatenate([ev.t, rng.uniform(ev.t[0], ev.t[-1], n)])
-    o = np.argsort(t, kind="stable")
-    return Events(
-        t[o],
-        np.concatenate([ev.x, rng.integers(0, width, n).astype(ev.x.dtype)])[o],
-        np.concatenate([ev.y, rng.integers(0, height, n).astype(ev.y.dtype)])[o],
-        np.concatenate([ev.p, rng.integers(0, 2, n).astype(ev.p.dtype)])[o],
-    )
+    return merge_events(ev, poisson_events(rate_per_pixel, width, height, ev.t[0], ev.t[-1], rng))
 
 
 def jitter_timestamps(ev: Events, sigma: float, rng: np.random.Generator) -> Events:
