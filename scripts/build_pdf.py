@@ -27,7 +27,7 @@ table { border-collapse: collapse; width: 100%; font-size: 8.4pt; margin: 6pt 0 
 tr { break-inside: avoid; } thead { break-after: avoid; }
 th { text-align: left; border-bottom: 1.2px solid #191919; padding: 3pt 5pt; vertical-align: bottom; }
 td { border-bottom: 1px solid #e4e4e4; padding: 2.6pt 5pt; vertical-align: top; }
-figure { margin: 8pt 0 10pt; break-inside: avoid; } img { max-width: 100%; }
+figure { margin: 8pt 0 10pt; break-inside: avoid; } img { max-width: 100%; max-height: 225mm; }
 figcaption, .note { font-size: 8.4pt; color: #555; margin-top: 3pt; }
 code { font: 8.6pt "DejaVu Sans Mono", monospace; background: #f4f4f4; padding: 0 2pt; }
 pre { background: #f4f4f4; padding: 6pt; break-inside: avoid; } pre code { background: none; padding: 0; }
@@ -39,6 +39,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("source", type=Path)
     ap.add_argument("--citations", action="store_true", help="resolve [key] citations from docs/references.bib")
+    ap.add_argument("--compact", action="store_true", help="smaller type and figures, for one-page documents")
     a = ap.parse_args()
     src = a.source.resolve()
     text = re.sub(r"<!--.*?-->", "", src.read_text(), flags=re.S)
@@ -52,7 +53,7 @@ def main() -> None:
         text = re.sub(r"\[([a-z][a-z0-9]*\d{4}[a-z0-9]*(?:[,;] ?[a-z][a-z0-9]*\d{4}[a-z0-9]*)*)\](?!\()", cite, text)
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
-        (t / "s.css").write_text(CSS)
+        (t / "s.css").write_text(CSS + ("body { font-size: 9.6pt; } h2 { margin-top: 11pt; } figure img { width: 78%; }" if a.compact else ""))
         (t / "in.md").write_text(text)
         cmd = [
             "pandoc",

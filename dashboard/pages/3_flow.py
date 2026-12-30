@@ -16,7 +16,7 @@ st.caption(
 )
 a, b = st.columns(2)
 label = a.selectbox("Excerpt", ["slow motion", "typical motion", "fast motion"], index=1)
-fe = b.selectbox("Front end", ["count image", "time surface", "voxel grid", "plane fit"])
+fe = b.selectbox("Front end", ["time surface", "count image", "voxel grid", "plane fit"])
 x = d[f"{label}/{fe}/flow"]
 s = x[np.linspace(0, len(x) - 1, min(len(x), 150)).astype(int)]
 scale = 0.05

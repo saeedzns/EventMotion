@@ -1,8 +1,8 @@
 {
- "created": "2026-12-30T20:25:29+00:00",
+ "created": "2026-12-30T20:30:10+00:00",
  "status": "frozen",
  "run_commit": "12a9d206af1197cb986ee4cdbc1f9b8078d41f84",
- "analysis_commit": "12a9d206af1197cb986ee4cdbc1f9b8078d41f84",
+ "analysis_commit": "d7281ed512f946f4fc12df9097a66c9c4bd6214d",
  "environment": {
   "python": "3.13.18",
   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
@@ -109,5 +109,16 @@
   "statistics.json": "86366ad1cb79e5357f2d14ccfc224d34b261a309404801da5dbcdd37c6b7b9a3",
   "timing.csv": "b81adf7f3477b97b225e85ec93d1916fe8c1e0119fe3c43e32b2f5b60ab1722b"
  },
- "history": []
+ "history": [
+  {
+   "created": "2026-12-30T19:29:29+00:00",
+   "superseded_because": "Amendment 1.1: filter timing was measured from a mid-flight start in which two filters broke down; accuracy runs unchanged",
+   "runs_sha256": "91224b67da74437043d73854bbea56be38a80e75fa92da61477424749377d2d5"
+  },
+  {
+   "created": "2026-12-30T19:37:14+00:00",
+   "superseded_because": "Freeze 1 invalid: count-image flow applied 25 ms late (protocol amendment 2.0). Archived in results/superseded/v1.",
+   "runs_sha256": "91224b67da74437043d73854bbea56be38a80e75fa92da61477424749377d2d5"
+  }
+ ]
 }

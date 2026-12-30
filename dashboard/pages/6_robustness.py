@@ -21,7 +21,8 @@ for m in t.columns:
         line(fig, sw["x"], t[m], m, mode="lines+markers")
     else:
         fig.add_bar(x=sw["x"], y=t[m], name=MODEL_NAMES[m], marker_color=COLORS[m])
-fig.add_hline(y=1, line=dict(dash="dash", color="#808080"), annotation_text="error = motion")
+fig.add_hline(y=1, line=dict(dash="dash", color="#808080"))
+fig.add_annotation(x=1, xref="paper", y=0, yref="y", text="error = motion", showarrow=False, xanchor="right", yanchor="bottom")
 fig.update_yaxes(type="log")
 if sw.get("reverse"):
     fig.update_xaxes(autorange="reversed")

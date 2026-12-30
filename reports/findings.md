@@ -1,0 +1,11 @@
+# Findings
+
+* **The main hypothesis is not supported.** The adaptive filter (M4) was more accurate than the fixed-noise filter with gate (M3) on one primary recording and less accurate on the other: <!--h1_change_indoor_flying2-->-30 %<!--/--> (95 % interval <!--h1_ci_indoor_flying2-->-38 % to +8 %<!--/-->) and <!--h1_change_indoor_flying3-->+17 %<!--/--> (<!--h1_ci_indoor_flying3-->-2 % to +41 %<!--/-->). Both intervals include zero.
+* **On synthetic recordings the adaptive filter was worse.** Its error was higher on 11 of 12 recordings (<!--H1s_change-->+105 %<!--/-->, interval <!--H1s_ci-->+56 % to +175 %<!--/-->, Holm-adjusted p = <!--H1s_p_holm-->0.004<!--/-->).
+* **The adaptive filter is overconfident.** Its 90 % velocity regions contained the true velocity in <!--cov90_M4_hexacopter_nominal-->40 %<!--/--> of cases on real data, against <!--cov90_M3_hexacopter_nominal-->88 %<!--/--> for M3.
+* **Simple outlier rejection helped.** The gate (M3 against M2) changed error by <!--H3_change-->-18 %<!--/--> on synthetic recordings and by more than half on both real ones.
+* **Adaptation works as a safety net, not as an improvement.** In an exploratory analysis with identical noise settings, adaptation left nominal accuracy on real data unchanged (<!--post_hexacopter_nominal_M3_off-->0.40<!--/--> without, <!--post_hexacopter_nominal_M3_on-->0.39<!--/--> with, settings of M3). Under intermittent degradation it reduced error from <!--post_hexacopter_burst_M3_off-->3.80<!--/--> to <!--post_hexacopter_burst_M3_on-->1.02<!--/-->, which is still as large as the motion.
+* **The quality indicators carry some information.** The combined multiplier correlated with relative flow error: <!--h6_indoor_flying2-->0.46<!--/--> and <!--h6_indoor_flying3-->0.32<!--/--> (Spearman).
+* **Fusion is necessary, but not sufficient.** M2 to M4 were far better than inertial propagation alone on the hexacopter, and almost all fusion filters lost metric scale on the car.
+* **Cost is not the obstacle.** Processing took <!--real_time_factor-->0.14<!--/--> s per second of data on one CPU thread. Adaptation adds no measurable cost.
+* **One correction was necessary.** A 25 ms timing error invalidated the first evaluation. Everything was tuned and run again with an unchanged plan. The primary outcome stayed the same; some secondary outcomes changed.

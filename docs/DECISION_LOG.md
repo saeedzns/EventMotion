@@ -21,3 +21,5 @@ Decisions were taken by the AI assistant during autonomous development unless st
 | 15 | Publish decimated series and 0.4 s event excerpts under CC BY-SA 4.0 | no derived data; full recordings | dashboard works without download; licence permits it with attribution |
 | 16 | No neuromorphic extension; event-triggered updates (M5) only as exploratory condition | small spiking network | would not add evidence on the main question; listed as future work |
 | 17 | Hosts allowed in the development environment | manual upload by the owner | approved by the owner on request; only the MVSEC server was finally needed |
+| 18 | Withdraw freeze 1 after the timing defect; repeat tuning and evaluation unchanged | correct only the time stamp and keep the settings; keep freeze 1 with a note | settings had been tuned with the defect; the owner's brief requires a new versioned freeze |
+| 19 | Keep the rule for choosing the front end although it switched to time surfaces | stay with count images | a rule applied only when convenient is not a rule |

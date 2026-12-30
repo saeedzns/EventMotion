@@ -323,7 +323,7 @@ def failures() -> None:
     for m in ("M2", "M3", "M4", "IAE"):
         g = r[r.model == m]
         ax.plot(g.vel_dir_err_deg, g.norm_error, MK[m], color=C[m], ms=7, mec="white", mew=0.8, label=MODEL_NAMES[m])
-    ax.set(title="Direction versus size of the error", xlabel="Median direction error (deg)", ylabel=YLAB, xlim=(0, 6))
+    ax.set(title="Direction versus size of the error", xlabel="Median direction error (deg)", ylabel=YLAB, xlim=(0, 8))
     log_error_axis(ax)
     ax.legend(loc="lower left")
     ax = axes[2]
@@ -373,7 +373,7 @@ def factorial() -> None:
         ax.set_xticks([0, 1], ["adaptation\noff", "adaptation\non"])
     axes[0].set_ylabel(YLAB)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncols=2, bbox_to_anchor=(0.5, -0.09))
-    fig.text(0.01, -0.13, "Post-hoc analysis, designed after the results were known. Thin lines: recordings. Thick lines: geometric mean.",
+    fig.text(0.01, -0.13, "Exploratory analysis, designed after the first evaluation. Thin lines: recordings. Thick lines: geometric mean.",
              size=7.5, color=style.MUTED)
     fig.tight_layout()
     save(fig, "posthoc_factorial")

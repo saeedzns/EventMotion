@@ -2,6 +2,7 @@
 
 ## Evidence
 
+* **Corrected repetition.** The first evaluation was withdrawn because of a 25 ms timing error (`results/superseded`). The repetition used the same plan, but the first results on the test recordings were known. The secondary outcomes H2 and H3 differ between the two.
 * **Two primary test recordings.** Both come from one room, one platform and one sensor. They support statements about these recordings, not about hexacopters or event cameras in general.
 * **One real dataset.** The servers of DSEC and DAVIS240C could not be reached, so the planned cross-dataset experiment is incomplete.
 * **Synthetic statistics.** The hypothesis tests with p-values use simulated recordings: ideal contrast thresholds, a planar scene, simplified noise. Significance there says nothing directly about real cameras.
@@ -18,9 +19,8 @@
 * **Velocity aiding only.** There is no map, no loop closure and no feature track across windows. Position and heading drift; full visual-inertial odometry systems solve a harder problem.
 * **Heuristic reliability score.** Indicators are combined as a product with one exponent. References are development-set medians from one domain and need to be re-estimated for another camera or front end.
 * **Tuning noise.** Development scores vary strongly between window phases. With 120 random draws and two recordings, differences between tuned models partly reflect luck in the search.
-
 * **Lever arm.** The offset of a few centimetres between inertial sensor and camera is ignored.
-* **Tuning and adaptation are confounded.** M3 and M4 were tuned separately, so their difference mixes noise settings and adaptation. A post-hoc factorial separates them, but it was not pre-registered.
+* **Tuning and adaptation are confounded.** M3 and M4 were tuned separately, so their difference mixes noise settings and adaptation. An exploratory factorial separates them, but it was not part of the plan.
 
 ## Engineering
 

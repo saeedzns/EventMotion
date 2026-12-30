@@ -1,5 +1,7 @@
 """Project overview."""
 
+import re
+
 import pandas as pd
 import streamlit as st
 from common import ROOT, frozen, numbers, pretty
@@ -20,10 +22,11 @@ for col, s in zip(st.columns(len(seqs)), seqs, strict=True):
     col.caption(f"95 % interval: {n[f'h1_ci_{s}']}")
 e = f.geo_error("hexacopter").loc[["M0", "M2", "M3", "M4", "IAE"]].rename(columns=pretty)
 st.markdown("Velocity RMSE divided by RMS reference speed (0 is perfect, 1 is as large as the motion, 10 is the cap)")
+e["12 synthetic recordings"] = f.condition_table(["nominal"], "synthetic", list(e.index)).iloc[0]
 st.dataframe(e.round(2), width="content")
 
 st.subheader("What else was found")
-st.markdown((ROOT / "reports" / "findings.md").read_text().split("\n", 2)[2])
+st.markdown(re.sub(r"<!--.*?-->", "", (ROOT / "reports" / "findings.md").read_text().split("\n", 2)[2]))
 
 st.subheader("System")
 st.image(str(ROOT / "figures" / "architecture.png"), width=950)

@@ -54,7 +54,7 @@ st.markdown("""
 * The recording is the unit of analysis. Three replicates per recording are averaged and never counted as independent samples.
 * Real data: paired block bootstrap (5 s blocks) per recording. With two primary recordings no population-level significance is claimed.
 * Synthetic data: exact sign-flip test over 12 recordings with Holm correction.
-* Hypotheses, metrics and decision rules were fixed before any test recording was processed.
+* Hypotheses, metrics and decision rules were fixed before any test recording was processed. A timing error required a complete repetition (freeze 2) with the same rules; see `results/superseded/README.md`.
 """)
 st.subheader("Known limitations")
 st.markdown((ROOT / "docs/limitations.md").read_text().split("\n", 1)[1])
