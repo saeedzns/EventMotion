@@ -38,7 +38,7 @@ table(
 st.subheader("Synthetic visual conditions")
 st.caption("Synthetic planar scenes, 12 recordings per texture. Never mixed with the real benchmark.")
 syn = f.condition_table(
-    ["nominal", "texture_shapes", "texture_repetitive", "texture_stripes", "burst", "outage_1s"],
+    ["nominal", "texture_shapes", "texture_repetitive", "texture_stripes", "burst", "outage_1s_short"],
     "synthetic",
     ["M2", "M3", "M4"],
 )

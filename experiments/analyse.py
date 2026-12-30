@@ -35,6 +35,8 @@ def load_runs(folder: Path) -> tuple[pd.DataFrame, list[dict]]:
     df = pd.DataFrame(rows)
     df["norm_error"] = st.normalised_error(df.vel_rmse, df.signal_rms)
     df["log_error"] = np.log(df.norm_error)
+    # A diverged filter covers nothing: coverage 0 at the levels 50, 80, 90 and 95 % gives the maximum error.
+    df.loc[(df.diverged == 1) & (df.model != "M1"), "calibration_error"] = np.mean([0.5, 0.8, 0.9, 0.95])
     return df, jobs
 
 
@@ -46,7 +48,9 @@ def per_sequence(df: pd.DataFrame, value: str) -> pd.Series:
 def test_synthetic(df: pd.DataFrame, condition: str, value: str, a: str, b: str) -> dict:
     """Paired sequence-level comparison a - b on the synthetic stratum."""
     s = per_sequence(df, value)["synthetic"][condition]
-    d = (s[a] - s[b]).dropna().to_numpy()
+    d = (s[a] - s[b]).to_numpy()
+    if not np.isfinite(d).all():
+        raise ValueError(f"missing {value} in {condition}")
     lo, hi = st.bootstrap_mean_ci(d)
     return dict(
         condition=condition,
@@ -116,6 +120,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runs", type=Path, default=ROOT / "runs")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "frozen")
+    ap.add_argument("--plan", type=Path, default=ROOT / "configs" / "benchmark.yaml")
     ap.add_argument("--replace", action="store_true")
     ap.add_argument("--reason", default="")
     a = ap.parse_args()
@@ -129,7 +134,7 @@ def main() -> None:
         ]
         shutil.rmtree(a.out)
     a.out.mkdir(parents=True, exist_ok=True)
-    plan = load_config(ROOT / "configs" / "benchmark.yaml")
+    plan = load_config(a.plan)
     df, jobs = load_runs(a.runs / "confirmatory")
     done = {j["file"] for j in jobs}
     planned = {
@@ -155,7 +160,7 @@ def main() -> None:
         "H1s": test_synthetic(df, "nominal", "log_error", "M4", "M3"),
         "H2": test_synthetic(df, "burst", "log_error", "M4", "M3"),
         "H3": test_synthetic(df, "nominal", "log_error", "M3", "M2"),
-        "H4": test_synthetic(df, "outage_1s", "recovery_time_mean", "M4", "M3"),
+        "H4": test_synthetic(df, "outage_1s_short", "recovery_time_mean", "M4", "M3"),
         "H5": test_synthetic(df, "nominal", "calibration_error", "M4", "M3"),
         "H7": test_synthetic(df, "nominal", "log_error", "M3", "M0"),
     }

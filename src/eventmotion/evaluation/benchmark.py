@@ -196,11 +196,15 @@ def run_estimator(
     ends = None
     if outage:
         m, ends = outage_mask(0.5 * (vis.t0 + vis.t1), **outage)
+        if len(ends) == 0:
+            raise ValueError("recording too short for the requested outages")
         vis = replace(vis, valid=vis.valid & ~m)
     traj = run_model(model, seq.imu, vis, base, seq.R_ci, seq.camera.fx, time_offset, **(override or {}))
     gt_rms = float(np.sqrt(np.mean(np.sum(seq.gt.v_cam**2, 1))))
     out, series = evaluate(traj, seq.gt, seq.R_ci, camera_frame=model == "M1", fail_velocity=gt_rms)
     out["blocks"] = block_rmse(series["t"], series["vel_err"], series["t"][0] + 2.0) if "vel_err" in series else []
+    if ends is not None and "vel_err" not in series:  # diverged: never recovered
+        out["recovery_time_mean"], out["n_outages"] = float(outage["period"]), float(len(ends))
     if ends is not None and "vel_err" in series:
         thr = 0.25 * gt_rms
         rec = [recovery_time(series["t"], series["vel_err"], e, thr) for e in ends]
