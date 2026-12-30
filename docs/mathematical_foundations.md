@@ -125,6 +125,11 @@ automatically yields little information rather than a wild parameter value.
 | Orientation | `R` | gravity (roll, pitch); yaw only relative |
 | Position | `p` | relative only; drifts without a map or GPS |
 
+**Plane prior.** Real scenes are not one plane, so `m` follows a Gauss-Markov process that reverts with time constant `tau` to
+`m_0 = (0, 0, rho_0)`, where `1/rho_0` is a typical viewing distance of the platform, declared before evaluation. Noise is proportional to `rho_0`.
+Without reversion, `m -> 0` is an absorbing state: vision then no longer constrains speed and the scale runs away. This happened during
+development. The price is a scale bias towards the prior whenever acceleration carries too little information.
+
 **Metric scale.** `v m^T` fixes `v` up to scale; accelerometer integration gives metric changes of `v`. Scale becomes
 observable when the acceleration is non-zero and is unobservable at constant velocity
 [weiss2012onboard, bloesch2015rovio]. Camera motion equals robot motion only after applying the lever arm between the two.
@@ -142,7 +147,7 @@ An accelerometer at rest measures `+9.81` upwards (specific force). The nominal 
 ```
 a = R (a_m - b_a) + g,  w = w_m - b_g
 p <- p + v dt + a dt^2/2,   v <- v + a dt,   R <- R Exp(w dt)
-m <- m + dt ( m x w_c + m (m . v_c) )                                         (6)
+m <- m + dt ( m x w_c + m (m . v_c) - (m - m_0)/tau )                         (6)
 ```
 
 *Derivation of the last line.* For the plane `n . X = d`: `dn/dt = -w x n` and `dd/dt = -n . v`; with `m = n/d`,
@@ -160,7 +165,7 @@ The error `dx = (dp, dv, dth, dba, dbg, dm)` is 18-dimensional with `R = R_hat E
 ```
 dv'  = -R [a_m - b_a]_x dth - R dba
 dth' = -[w]_x dth - dbg
-dm'  = ( -[w_c]_x + (m.v_c) I + m v_c^T ) dm + m m^T R_ci R^T dv
+dm'  = ( -[w_c]_x + (m.v_c - 1/tau) I + m v_c^T ) dm + m m^T R_ci R^T dv
        + m m^T R_ci [R^T v]_x dth - [m]_x R_ci dbg
 P <- F P F^T + Q
 ```
@@ -185,7 +190,7 @@ so output latency is at least half a window. Because `v m^T` is bilinear, the up
 influence *and* less claimed certainty.
 
 **Innovation gate (M3).** Reject when `NIS > chi2_{0.99}(8) = 20.09`. A gate can lock out permanently once the prediction is wrong, so after
-25 consecutive rejections uncertainties are reset to initial values and the gate is suspended until the innovation is consistent.
+25 consecutive rejections uncertainties are reset to initial values and the gate is suspended until ten consecutive innovations are consistent.
 
 ## 6. Adaptive visual noise
 

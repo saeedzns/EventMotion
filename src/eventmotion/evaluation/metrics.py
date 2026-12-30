@@ -77,21 +77,22 @@ def evaluate(
     sel = finite & (t >= t[0] + warmup)
     out: dict[str, float] = {"scale_aligned": float(camera_frame), "n_windows": float(len(t))}
     series = {"t": t, "v_est": v_cam, "v_gt": g.v_cam, "p_est": p, "p_gt": g.p}
-    if sel.sum() < 10:
-        return {**out, "failure": 1.0, "vel_rmse": float("nan")}, series
+    after = t >= t[0] + warmup
+    out["diverged"] = float(not finite[after].all())
+    if out["diverged"]:
+        # Never average over the surviving part of a diverged run: that would hide the failure.
+        return {**out, "failure": 1.0, "vel_rmse": float("inf"), "availability": float("nan")}, series
     s_v = 1.0
     if camera_frame:
         s_v = float((v_cam[sel] * g.v_cam[sel]).sum() / max((v_cam[sel] ** 2).sum(), 1e-12))
         v_cam, p = s_v * v_cam, s_v * p
         series["v_est"] = v_cam
     ev = np.linalg.norm(v_cam - g.v_cam, axis=1)
-    ev[~finite] = np.inf
     series["vel_err"] = ev
     out["vel_rmse"] = _rms(ev[sel])
     out["vel_median"] = float(np.median(ev[t >= t[0] + warmup]))
     out["vel_gt_rms"] = _rms(np.linalg.norm(g.v_cam[sel], axis=1))
     # availability: share of time with error below fail_velocity; failure: never recovering below it
-    after = t >= t[0] + warmup
     out["availability"] = float((ev[after] < fail_velocity).mean())
     out["failure"] = float(out["availability"] < 0.5)
     speed = np.linalg.norm(g.v_cam, axis=1)

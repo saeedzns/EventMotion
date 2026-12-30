@@ -9,7 +9,7 @@ from numba import njit
 
 from eventmotion.geometry.planar_motion import theta_and_jacobian
 from eventmotion.geometry.so3 import gravity_aligned_rotation, orthonormalise, skew, so3_exp
-from eventmotion.imu.propagation import preprocess_imu, process_noise, propagate_state, transition
+from eventmotion.imu.propagation import GRAVITY, preprocess_imu, process_noise, propagate_state, transition
 from eventmotion.optical_flow.frontend import VisualMeasurements
 from eventmotion.uncertainty.reliability import INDICATORS, covariance_multiplier, flow_change, qualities
 
@@ -18,7 +18,12 @@ CHI2_8_99 = 20.090235029663233
 
 @dataclass
 class FusionConfig:
-    """Estimator configuration. Flags select the model; see :func:`model_config`."""
+    """Estimator configuration. Flags select the model; see :func:`model_config`.
+
+    ``init_inv_depth`` is the typical inverse scene distance (1/m) of the platform. The plane noise
+    ``plane_walk`` (1/sqrt(s)) and the last entry of ``init_std`` are relative to it, and
+    ``plane_tau`` (s) is the time constant with which the plane reverts to it.
+    """
 
     use_vision: bool = True
     gate: bool = False
@@ -40,14 +45,17 @@ class FusionConfig:
     gyr_noise: float = 0.002
     acc_bias_walk: float = 0.002
     gyr_bias_walk: float = 0.0002
-    plane_walk: float = 0.3
+    plane_walk: float = 0.5
+    plane_tau: float = 10.0
     init_seconds: float = 0.25
     init_inv_depth: float = 0.7
-    init_std: tuple[float, ...] = (1e-3, 0.1, 0.03, 0.15, 0.005, 0.4)
+    init_std: tuple[float, ...] = (1e-3, 0.1, 0.03, 0.15, 0.005, 0.8)
 
     def __post_init__(self) -> None:
         if self.sigma_flow <= 0 or self.beta < 0 or not 0 < self.gamma_min <= 1 <= self.gamma_max:
             raise ValueError("require sigma_flow > 0, beta >= 0 and 0 < gamma_min <= 1 <= gamma_max")
+        if len(self.refs) != len(INDICATORS) or min(self.refs) <= 0:
+            raise ValueError("indicator references must be positive")
         if unknown := set(self.indicators) - set(INDICATORS):
             raise ValueError(f"unknown indicators {sorted(unknown)}")
 
@@ -98,7 +106,7 @@ def _measurement_jacobian(v, R, m, w_i, R_ci):
 def _run(
     imu_t, acc, gyr, tc, gyr_win, valid, Rz, z, theta, n_rows, resid, inl, cov, focal,
     v, R, ba, bg, m, P, R_ci, q, use_vision, gate, adaptive, iaw, triggered, sigma, beta, gmin, gmax, refs,
-    enabled, gate_thr, max_rejects, iaw_n, trig_std, trig_gap, P0,
+    enabled, gate_thr, max_rejects, iaw_n, trig_std, trig_gap, P0, rho0, rate,
 ):
     n = len(tc)
     o_p, o_v, o_R = np.zeros((n, 3)), np.zeros((n, 3)), np.zeros((n, 3, 3))
@@ -107,7 +115,7 @@ def _run(
     o_nis, o_g, o_s = np.full(n, np.nan), np.full(n, np.nan), np.zeros(n, np.int64)
     p = np.zeros(3)
     i, t = 0, imu_t[0]
-    rejects, last_used, last_theta, have_last, recovering = 0, -1e9, np.zeros(8), False, False
+    rejects, last_used, last_theta, have_last, recovering, streak = 0, -1e9, np.zeros(8), False, False, 0
     hist, nh = np.ones(iaw_n), 0
     for k in range(n):
         # Propagate to the window centre using zero-order-hold samples.
@@ -117,11 +125,16 @@ def _run(
             t_next = min(imu_t[i + 1], tc[k]) if i + 1 < len(imu_t) else tc[k]
             t_next = min(t_next, t + 0.01)
             dt = t_next - t
-            F = transition(v, R, ba, bg, m, acc[i], gyr[i], dt, R_ci)
-            p, v, R, m = propagate_state(p, v, R, ba, bg, m, acc[i], gyr[i], dt, R_ci, use_vision)
+            F = transition(v, R, ba, bg, m, acc[i], gyr[i], dt, R_ci, use_vision, rate)
+            p, v, R, m = propagate_state(p, v, R, ba, bg, m, acc[i], gyr[i], dt, R_ci, use_vision, rho0, rate)
             P = F @ P @ F.T + process_noise(dt, q)
             t = t_next
         P = 0.5 * (P + P.T)
+        if not (np.isfinite(P).all() and np.isfinite(v).all() and np.abs(P).max() < 1e12):
+            o_p[k:], o_v[k:] = np.nan, np.nan  # diverged: report as failure
+            for j in range(k, n):
+                o_R[j] = np.eye(3)
+            break
         R = orthonormalise(R)
         nm = np.sqrt(m @ m)
         if nm > 20.0:  # plane closer than 5 cm: numerically meaningless
@@ -152,7 +165,8 @@ def _run(
                 dx, Pn, nis = kalman_update(P, H, r)
                 o_nis[k], o_g[k] = nis, gamma
                 consistent = nis <= gate_thr
-                if consistent:
+                streak = streak + 1 if consistent else 0
+                if streak >= 10:
                     recovering = False
                 reject = gate and not consistent and not recovering
                 if reject:
@@ -160,7 +174,7 @@ def _run(
                     if rejects >= max_rejects:
                         # Lock-out recovery: the prediction, not the measurement, is presumed
                         # wrong. Reset uncertainties to their initial values and suspend the
-                        # gate until the innovation is consistent again.
+                        # gate until ten consecutive innovations are consistent.
                         for a in range(3):
                             P[3 + a, 3 + a] += P0[1]
                             P[6 + a, 6 + a] += P0[2]
@@ -186,10 +200,6 @@ def _run(
                     P = Pn
         o_p[k], o_v[k], o_R[k], o_ba[k], o_bg[k], o_m[k] = p, v, R, ba, bg, m
         o_cv[k], o_ct[k] = P[3:6, 3:6], P[6:9, 6:9]
-        if not (np.isfinite(v).all() and np.isfinite(P).all()):
-            o_s[k:] = 0
-            o_p[k:], o_v[k:] = np.nan, np.nan
-            break
     return o_p, o_v, o_R, o_ba, o_bg, o_m, o_cv, o_ct, o_nis, o_g, o_s
 
 
@@ -219,21 +229,29 @@ def run_fusion(
     init = imu_t <= start + cfg.init_seconds
     if init.sum() < 3:
         raise ValueError("not enough IMU samples for initialisation")
-    R = gravity_aligned_rotation(acc[init].mean(0))
+    f0 = acc[init].mean(0)
+    R = gravity_aligned_rotation(f0)
+    # Magnitude mismatch at rest is attributed to bias along the vertical; a horizontal bias is
+    # indistinguishable from tilt and is covered by the initial covariance.
+    ba = f0 * (1.0 - GRAVITY / np.linalg.norm(f0))
     bg = np.zeros(3)
     if gyr[init].std(0).max() < 0.05 and np.linalg.norm(gyr[init].mean(0)) < 0.1:
         bg = gyr[init].mean(0)  # sensor at rest: the mean rate is the bias
-    P = np.diag(np.repeat(np.square(cfg.init_std), 3))
-    q = np.array([cfg.acc_noise, cfg.gyr_noise, cfg.acc_bias_walk, cfg.gyr_bias_walk, cfg.plane_walk])
+    q = np.array([cfg.acc_noise, cfg.gyr_noise, cfg.acc_bias_walk, cfg.gyr_bias_walk,
+                  cfg.plane_walk * cfg.init_inv_depth if cfg.use_vision else 0.0])
+    std0 = np.array(cfg.init_std)
+    std0[5] *= cfg.init_inv_depth
+    P = np.diag(np.repeat(np.square(std0), 3))
     enabled = np.array([i in cfg.indicators for i in INDICATORS])
     resid = np.nan_to_num(vis.residual, nan=1e3)
     out = _run(
         imu_t, acc, gyr, tc, window_mean(imu_t, gyr, t0, t1), vis.valid, vis.R, vis.z, vis.theta,
         vis.n_rows.astype(float), resid, vis.inlier_ratio, vis.coverage, float(focal),
-        np.zeros(3), R, np.zeros(3), bg, np.array([0.0, 0.0, cfg.init_inv_depth]), P,
+        np.zeros(3), R, ba, bg, np.array([0.0, 0.0, cfg.init_inv_depth]), P,
         np.ascontiguousarray(R_ci, dtype=float), q, cfg.use_vision, cfg.gate, cfg.adaptive, cfg.innovation_adaptive,
         cfg.event_triggered, cfg.sigma_flow, cfg.beta, cfg.gamma_min, cfg.gamma_max,
         np.asarray(cfg.refs, float), enabled, cfg.gate_threshold, cfg.max_rejects, cfg.iaw_window,
-        cfg.trigger_std, cfg.trigger_max_gap, np.square(np.asarray(cfg.init_std)),
+        cfg.trigger_std, cfg.trigger_max_gap, np.square(std0),
+        cfg.init_inv_depth, 1.0 / cfg.plane_tau,
     )
     return Trajectory(tc, *out)

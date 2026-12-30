@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Build docs/references.bib from Crossref metadata so bibliographic fields are not hand-typed.
 
 Run: python scripts/build_bibliography.py   (needs network access to api.crossref.org)

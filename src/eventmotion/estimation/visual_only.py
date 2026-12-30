@@ -18,7 +18,7 @@ from eventmotion.optical_flow.frontend import VisualMeasurements
 
 
 @njit(cache=True)
-def _run(tc, valid, Rz, z, sigma, rho0, sm, q_w, q_v, q_m):
+def _run(tc, valid, Rz, z, sigma, rho0, sm, q_w, q_v, q_m, rate):
     n = len(tc)
     o_p, o_v, o_R, o_m, o_w = np.zeros((n, 3)), np.zeros((n, 3)), np.zeros((n, 3, 3)), np.zeros((n, 3)), np.zeros((n, 3))
     o_cv, o_ct, o_nis = np.zeros((n, 3, 3)), np.zeros((n, 3, 3)), np.full(n, np.nan)
@@ -35,18 +35,23 @@ def _run(tc, valid, Rz, z, sigma, rho0, sm, q_w, q_v, q_m):
             F[0:3, 3:6] = dt * I
             F[9:12, 3:6] = dt * skew(m)
             F[9:12, 6:9] = dt * np.outer(m, m)
-            F[9:12, 9:12] = I + dt * (-skew(w) + (m @ v) * I + np.outer(m, v))
+            F[9:12, 9:12] = I + dt * (-skew(w) + (m @ v - rate) * I + np.outer(m, v))
             p = p + R @ v * dt
             R = R @ so3_exp(w * dt)
-            m = m + dt * (np.cross(m, w) + m * (m @ v))
+            m = m + dt * (np.cross(m, w) + m * (m @ v) - rate * (m - np.array([0.0, 0.0, rho0])))
             P = F @ P @ F.T
             for a in range(3):
                 P[3 + a, 3 + a] += q_w**2 * dt
                 P[6 + a, 6 + a] += q_v**2 * dt
-                P[9 + a, 9 + a] += q_m**2 * dt
+                P[9 + a, 9 + a] += (q_m * rho0) ** 2 * dt
         nm = np.sqrt(m @ m)
         if nm > 20.0:
             m = m * (20.0 / nm)
+        if not (np.isfinite(P).all() and np.abs(P).max() < 1e10):  # diverged: report as failure
+            o_p[k:], o_v[k:] = np.nan, np.nan
+            for j in range(k, n):
+                o_R[j] = np.eye(3)
+            break
         if valid[k]:
             th, Jw, Jv, Jm = theta_and_jacobian(w, v, m)
             J = np.zeros((8, 12))
@@ -57,9 +62,6 @@ def _run(tc, valid, Rz, z, sigma, rho0, sm, q_w, q_v, q_m):
             o_nis[k] = nis
         o_p[k], o_R[k], o_v[k], o_m[k], o_w[k] = p, R, R @ v, m, w
         o_cv[k], o_ct[k] = P[6:9, 6:9], P[0:3, 0:3]
-        if not np.isfinite(P).all():
-            o_p[k:], o_v[k:] = np.nan, np.nan
-            break
     return o_p, o_v, o_R, o_m, o_w, o_cv, o_ct, o_nis
 
 
@@ -69,7 +71,8 @@ def run_visual_only(
     """Run M1. Poses are camera poses relative to the first camera frame (arbitrary scale)."""
     tc = 0.5 * (vis.t0 + vis.t1) + time_offset
     p, v, R, m, w, cv, ct, nis = _run(
-        tc, vis.valid, vis.R, vis.z, cfg.sigma_flow, cfg.init_inv_depth, cfg.init_std[5], *twist_walk, cfg.plane_walk
+        tc, vis.valid, vis.R, vis.z, cfg.sigma_flow, cfg.init_inv_depth, cfg.init_std[5] * cfg.init_inv_depth,
+        *twist_walk, cfg.plane_walk, 1.0 / cfg.plane_tau,
     )
     nan3 = np.full_like(p, np.nan)
     return Trajectory(tc, p, v, R, nan3, nan3, m, cv, ct, nis, np.ones(len(tc)), vis.valid.astype(int),

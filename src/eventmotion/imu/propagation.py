@@ -17,20 +17,28 @@ P, V, TH, BA, BG, M = (slice(3 * i, 3 * i + 3) for i in range(6))
 
 
 @njit(cache=True)
-def propagate_state(p, v, R, ba, bg, m, acc, gyr, dt, R_ci, use_plane):
-    """One nominal-state step with zero-order-hold IMU samples."""
+def propagate_state(p, v, R, ba, bg, m, acc, gyr, dt, R_ci, use_plane, rho0=0.0, rate=0.0):
+    """One nominal-state step with zero-order-hold IMU samples.
+
+    The plane follows a first-order Gauss-Markov process with reversion ``rate`` (1/s) towards a
+    fronto-parallel plane at inverse distance ``rho0``; ``rate=0`` gives a random walk.
+    """
     a = R @ (acc - ba)
     a[2] -= GRAVITY
     w = gyr - bg
     if use_plane:
         wc, vc = R_ci @ w, R_ci @ (R.T @ v)
-        m = m + dt * (np.cross(m, wc) + m * (m @ vc))
+        prior = np.array([0.0, 0.0, rho0])
+        m = m + dt * (np.cross(m, wc) + m * (m @ vc) - rate * (m - prior))
     return p + v * dt + 0.5 * a * dt * dt, v + a * dt, R @ so3_exp(w * dt), m
 
 
 @njit(cache=True)
-def transition(v, R, ba, bg, m, acc, gyr, dt, R_ci):
-    """Discrete error-state transition matrix (first order in ``dt``)."""
+def transition(v, R, ba, bg, m, acc, gyr, dt, R_ci, use_plane=True, rate=0.0):
+    """Discrete error-state transition matrix (first order in ``dt``).
+
+    With ``use_plane=False`` (inertial-only model) the plane state is inert.
+    """
     F = np.eye(18)
     w = gyr - bg
     wc, Rcw = R_ci @ w, R_ci @ R.T
@@ -42,7 +50,9 @@ def transition(v, R, ba, bg, m, acc, gyr, dt, R_ci):
     F[3:6, 9:12] = -dt * R
     F[6:9, 6:9] = so3_exp(-w * dt)
     F[6:9, 12:15] = -dt * I
-    F[15:18, 15:18] = I + dt * (-skew(wc) + (m @ vc) * I + np.outer(m, vc))
+    if not use_plane:
+        return F
+    F[15:18, 15:18] = I + dt * (-skew(wc) + (m @ vc - rate) * I + np.outer(m, vc))
     mm = np.outer(m, m)
     F[15:18, 3:6] = dt * (mm @ Rcw)
     F[15:18, 6:9] = dt * (mm @ (R_ci @ skew(vb)))

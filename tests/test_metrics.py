@@ -38,3 +38,14 @@ def test_recovery_time():
     e = np.where((t > 1) & (t < 2.95), 1.0, 0.1)
     assert recovery_time(t, e, 2.0, 0.5) == pytest.approx(1.0, abs=0.11)
     assert recovery_time(t, np.ones_like(t), 2.0, 0.5) == np.inf
+
+
+def test_diverged_runs_are_failures_not_partial_averages(seq, vis):
+    from eventmotion.evaluation.metrics import evaluate
+    from eventmotion.fusion.eskf import FusionConfig
+    from eventmotion.fusion.models import run_model
+
+    tr = run_model("M2", seq.imu, vis, FusionConfig(), seq.R_ci, seq.camera.fx)
+    tr.v[-20:] = np.nan
+    out, _ = evaluate(tr, seq.gt, seq.R_ci)
+    assert out["failure"] == 1 and out["diverged"] == 1 and out["vel_rmse"] == np.inf

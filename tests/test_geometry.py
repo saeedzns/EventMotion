@@ -64,6 +64,23 @@ def test_undistort_inverts_projection_and_jacobian(rng):
         assert np.allclose(J[:, :, k], (cam.project(xn + d) - cam.project(xn - d)) / (2 * h), atol=1e-4)
 
 
+def test_equidistant_model_matches_opencv_fisheye(rng):
+    import cv2
+
+    k = np.array([-0.048, 0.0113, -0.0554, 0.0215])
+    cam = Camera(346, 260, 226.4, 226.2, 173.6, 133.7, k, model="equidistant")
+    xn = rng.uniform(-0.7, 0.7, (40, 2))
+    if hasattr(cv2, "fisheye"):
+        ref = cv2.fisheye.distortPoints(xn.reshape(-1, 1, 2), cam.K, k).reshape(-1, 2)
+        assert np.allclose(cam.project(xn), ref, atol=1e-6)
+    assert np.allclose(cam.undistort(cam.project(xn)), xn, atol=1e-9)
+    h = 1e-6
+    J = cam.distort_jacobian(xn)
+    for j in range(2):
+        d = np.eye(2)[j] * h
+        assert np.allclose(J[:, :, j], (cam.project(xn + d) - cam.project(xn - d)) / (2 * h), atol=1e-4)
+
+
 def test_projection_matches_opencv(rng):
     import cv2
 
