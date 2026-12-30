@@ -75,12 +75,30 @@ def process_noise(dt, q):
     return Q
 
 
+def fill_gaps(
+    t: np.ndarray, acc: np.ndarray, gyr: np.ndarray, max_gap: float = 0.005, average: float = 0.05
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Bridge gaps (over ``max_gap`` and three sample intervals) with the mean of the last ``average`` seconds.
+
+    Zero-order hold would extend a single sample, which is meaningless when it contains vibration. Causal.
+    """
+    if len(t) < 3:
+        return t, acc, gyr
+    step = float(np.median(np.diff(t)))
+    g = np.flatnonzero(np.diff(t) > max(max_gap, 3 * step))
+    if len(g) == 0:
+        return t, acc, gyr
+    first = np.searchsorted(t, t[g] - average)
+    ma, mg = (np.array([x[i : j + 1].mean(0) for i, j in zip(first, g, strict=True)]) for x in (acc, gyr))
+    return np.insert(t, g + 1, t[g] + step), np.insert(acc, g + 1, ma, 0), np.insert(gyr, g + 1, mg, 0)
+
+
 def preprocess_imu(t: np.ndarray, acc: np.ndarray, gyr: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Drop non-finite samples, sort and remove duplicate timestamps."""
+    """Drop non-finite samples, sort, remove duplicate timestamps and bridge gaps."""
     t, acc, gyr = np.asarray(t, float), np.asarray(acc, float), np.asarray(gyr, float)
     if not (len(t) == len(acc) == len(gyr)) or acc.shape[1:] != (3,) or gyr.shape[1:] != (3,):
         raise ValueError("IMU arrays must be (N,), (N, 3), (N, 3)")
     ok = np.isfinite(t) & np.isfinite(acc).all(1) & np.isfinite(gyr).all(1)
     t, acc, gyr = t[ok], acc[ok], gyr[ok]
     t, i = np.unique(t, return_index=True)
-    return t, acc[i], gyr[i]
+    return fill_gaps(t, acc[i], gyr[i])

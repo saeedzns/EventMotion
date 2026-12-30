@@ -189,8 +189,15 @@ so output latency is at least half a window. Because `v m^T` is bilinear, the up
 0.8. If the measurement variance is 16 instead, `K = 0.2`, change 0.4, posterior variance 3.2: a larger `R` means less
 influence *and* less claimed certainty.
 
-**Innovation gate (M3).** Reject when `NIS > chi2_{0.99}(8) = 20.09`. A gate can lock out permanently once the prediction is wrong, so after
-25 consecutive rejections uncertainties are reset to initial values and the gate is suspended until ten consecutive innovations are consistent.
+**Innovation gate (M3).** Reject when `NIS > chi2_{0.99}(8) = 20.09`. A plain gate can lock out permanently once the *prediction* is wrong. After
+`max_rejects` consecutive rejections the filter therefore declares a lock-out: the plane returns to its prior, velocity variance is reopened to `1/rho_0^2`,
+tilt variance is increased, and the gate is suspended until ten consecutive innovations are consistent. While suspended, a measurement that still fails
+the gate is (i) inflated until its NIS is about the threshold (bounded influence) and (ii) applied as a *consider* (Schmidt) update that
+corrects position, velocity and plane but not tilt and biases: `K_{theta,ba,bg} = 0`, for which the Joseph form remains valid. Resetting the plane matters because only
+`v m^T` is visible: a wrong split between speed and distance cannot be repaired by more flow. The remaining weakness is a *long* stretch of consistently wrong
+vision, which the recovery logic will eventually believe.
+
+**Inertial gaps.** Gaps longer than 5 ms are bridged with the mean of the last 50 ms instead of holding one sample, which would extend a single vibration reading.
 
 ## 6. Adaptive visual noise
 

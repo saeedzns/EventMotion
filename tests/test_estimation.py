@@ -34,6 +34,8 @@ def test_kalman_update_equals_information_form(rng):
     ref = np.linalg.inv(np.linalg.inv(P) + H.T @ H)
     assert np.allclose(Pn, ref) and np.allclose(dx, ref @ H.T @ r)
     assert np.allclose(Pn, Pn.T) and np.linalg.eigvalsh(Pn).min() > 0
+    dx, Ph, _ = kalman_update(P, H, r, (2, 4))  # considered states keep their value and variance
+    assert np.all(dx[2:4] == 0) and np.allclose(Ph[2:4, 2:4], P[2:4, 2:4]) and np.linalg.eigvalsh(Ph).min() > 0
 
 
 def _boxplus(x, d):
@@ -184,15 +186,24 @@ def test_outage_inflates_uncertainty_then_recovers(seq, vis):
     assert s[-1] < s[np.flatnonzero(out)[-1]]
 
 
-def test_gate_rejects_corrupted_window_and_lockout_recovers(seq, vis):
+def test_gate_rejects_corrupted_window(seq, vis):
     z = vis.z.copy()
     z[120] += 3000
     tr = run(seq, replace(vis, z=z), "M3")
     assert tr.status[120] == 2 and run(seq, replace(vis, z=z), "M2").status[120] == 1
-    z = vis.z.copy()
-    z[100:200] *= -1  # long inconsistent stretch: the gate must not lock out forever
-    tr = run(seq, replace(vis, z=z), "M3")
-    assert (tr.status[210:][vis.valid[210:]] == 1).mean() > 0.5
+
+
+def test_lockout_recovery_after_an_inertial_upset():
+    s = make_sequence("rich", duration=8.0, seed=6, small=True)
+    v = run_frontend(s.events, s.camera, FrontendConfig(radius=2), 0.02, 7.9)
+    s = replace(s, acc=s.acc + np.where((s.imu_t > 1.0) & (s.imu_t < 1.6), 5.0, 0.0)[:, None])  # wrong prediction
+
+    def final_error(max_rejects):
+        _, series = evaluate(run(s, v, "M3", max_rejects=max_rejects), s.gt, s.R_ci, warmup=0)
+        return np.median(series["vel_err"][-50:])
+
+    assert final_error(10**6) > 2.0  # a plain gate never returns
+    assert final_error(10) < 0.3
 
 
 def test_event_trigger_skips_windows(seq, vis):
@@ -225,3 +236,16 @@ def test_timestamp_offset_correction(seq, vis):
 def test_invalid_inputs_raise(seq, vis):
     with pytest.raises(ValueError):
         run(seq, replace(vis, t0=vis.t0 - 5, t1=vis.t1 - 5))
+
+
+def test_imu_gaps_are_bridged_with_the_recent_mean():
+    from eventmotion.imu.propagation import preprocess_imu
+
+    rng = np.random.default_rng(0)
+    t = np.arange(0, 1, 0.001)
+    acc = np.array([0.0, 0, 9.81]) + rng.normal(0, 10, (1000, 3))
+    keep = (t < 0.5) | (t > 0.6)
+    ti, a, g = preprocess_imu(t[keep], acc[keep], np.zeros((keep.sum(), 3)))
+    i = np.searchsorted(ti, 0.55) - 1  # sample held over the gap
+    np.testing.assert_allclose(a[i], acc[449:500].mean(0), atol=0.5)
+    assert np.all(np.diff(ti) > 0) and len(ti) == keep.sum() + 1 == len(g)

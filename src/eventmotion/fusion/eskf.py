@@ -80,11 +80,18 @@ class Trajectory:
 
 
 @njit(cache=True)
-def kalman_update(P: np.ndarray, H: np.ndarray, r: np.ndarray) -> tuple[np.ndarray, np.ndarray, float]:
-    """Joseph-form update with unit measurement noise; returns ``dx, P+, NIS``."""
+def kalman_update(
+    P: np.ndarray, H: np.ndarray, r: np.ndarray, hold: tuple[int, int] = (0, 0)
+) -> tuple[np.ndarray, np.ndarray, float]:
+    """Joseph-form update with unit measurement noise; returns ``dx, P+, NIS``.
+
+    States in ``hold[0]:hold[1]`` are considered but not corrected (Schmidt update); the Joseph form stays valid
+    for the resulting suboptimal gain.
+    """
     S = H @ P @ H.T + np.eye(len(r))
     Si = np.linalg.inv(S)
     K = P @ H.T @ Si
+    K[hold[0] : hold[1]] = 0.0
     A = np.eye(P.shape[0]) - K @ H
     Pn = A @ P @ A.T + K @ K.T
     return K @ r, 0.5 * (Pn + Pn.T), r @ Si @ r
@@ -172,29 +179,41 @@ def _run(
                 if reject:
                     rejects += 1
                     if rejects >= max_rejects:
-                        # Lock-out recovery: the prediction, not the measurement, is presumed
-                        # wrong. Reset uncertainties to their initial values and suspend the
-                        # gate until ten consecutive innovations are consistent.
+                        # Lock-out recovery: the prediction, not the measurement, is presumed wrong.
+                        # Only v m^T is visible, so a wrong split between speed and distance cannot be
+                        # repaired by further updates. The plane returns to its prior, velocity becomes
+                        # unknown (one viewing distance per second), tilt is reopened, biases are kept,
+                        # and the gate is suspended until ten consecutive innovations are consistent.
                         for a in range(3):
-                            P[3 + a, 3 + a] += P0[1]
+                            for j in (3 + a, 15 + a):
+                                P[j, :], P[:, j] = 0.0, 0.0
+                            P[3 + a, 3 + a] = 1.0 / rho0**2
                             P[6 + a, 6 + a] += P0[2]
-                            P[9 + a, 9 + a] += P0[3]
-                            P[12 + a, 12 + a] += P0[4]
-                            P[15 + a, 15 + a] += P0[5]
+                            P[15 + a, 15 + a] = P0[5]
+                        m = np.array([0.0, 0.0, rho0])
                         reject, recovering = False, True
+                        th, J = _measurement_jacobian(v, R, m, gyr_win[k] - bg, R_ci)
                         H = s * (Rz[k] @ J)
-                        dx, Pn, _ = kalman_update(P, H, r)
+                        r = s * (z[k] - Rz[k] @ th)
+                        dx, Pn, nis = kalman_update(P, H, r)
                 if reject:
                     o_s[k] = 2
                 else:
                     rejects = 0
                     o_s[k] = 1
+                    hold = (0, 0)
+                    if recovering and nis > gate_thr:
+                        # Bounded influence: inflate this measurement until its NIS is about the gate, and let it
+                        # correct position, velocity and plane but not tilt and biases, which must survive a bad stretch.
+                        f, hold = np.sqrt(gate_thr / nis), (6, 15)
+                        s, H, r = s * f, H * f, r * f
+                        dx, Pn, _ = kalman_update(P, H, r, hold)
                     # One relinearisation (iterated EKF) handles the bilinear v m^T term.
                     v1, R1, m1 = v + dx[3:6], R @ so3_exp(dx[6:9]), m + dx[15:18]
                     th1, J1 = _measurement_jacobian(v1, R1, m1, gyr_win[k] - bg - dx[12:15], R_ci)
                     H1 = s * (Rz[k] @ J1)
                     r1 = s * (z[k] - Rz[k] @ th1) + H1 @ dx
-                    dx, Pn, _ = kalman_update(P, H1, r1)
+                    dx, Pn, _ = kalman_update(P, H1, r1, hold)
                     p, v, R = p + dx[0:3], v + dx[3:6], R @ so3_exp(dx[6:9])
                     ba, bg, m = ba + dx[9:12], bg + dx[12:15], m + dx[15:18]
                     P = Pn
