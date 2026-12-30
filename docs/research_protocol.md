@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| Version | 1.0 |
+| Version | 2.0 (corrected repetition; see Section 11) |
 | Freeze date | 2026-12-30 (UTC) |
 | Frozen files | `configs/benchmark.yaml`, `configs/models_frozen.json`, `data/manifests/sequences.json`, `src/`, `experiments/run_benchmark.py`, `experiments/evaluate_flow.py`, `experiments/profile_compute.py` |
 | Freeze commit | recorded in [`results/frozen/manifest.json`](../results/frozen/manifest.json) and in the amendment log below |
 
-At the time of freezing, **no estimator had been run on any test sequence**. Only durations, event rates, reference speed statistics and clock lags of the test
+At the time of the first freeze, **no estimator had been run on any test sequence**. Only durations, event rates, reference speed statistics and clock lags of the test
 sequences had been computed, because the cropping rule needs them.
 
 ## 1. Question and scope
@@ -106,5 +106,6 @@ No run is excluded because of its result. Software errors are recorded as failur
 | Date | Version | Change | Reason | Affects confirmatory status? |
 |---|---|---|---|---|
 | 2026-12-30 | 1.1 | `profile_compute.py` starts at rest and uses 40 s instead of 20 s; aborts if a filter diverges | the first version started in mid-flight although the filter assumes zero initial velocity, so two filters broke down and their time was meaningless | no: timing only, no accuracy result changed |
+| 2026-12-30 | **2.0** | Flow from count images is now assigned to the interval between the two window centres it was tracked over, instead of the later window (25 ms error). Freeze 1 is invalid and archived in `results/superseded/v1`. Tuning is repeated on development data with the unchanged procedure; plan, hypotheses, decision rule and analysis stay the same | defect found in the final audit; confirmed on development and synthetic data only | **yes**: the correction was made after the results of version 1 were known. The evaluation is a corrected repetition, not an untouched first test. The only freedom used was the correction itself |
 
 Post-hoc analyses, designed after the results were known and therefore outside the confirmatory plan: `experiments/posthoc_factorial.py` (`results/exploratory/posthoc_factorial.csv`), which separates noise settings from adaptation.

@@ -162,6 +162,8 @@ def frontend_cached(
     ``lead`` is the delay of the first window; varying it by a fraction of the window length gives replicates
     that expose the sensitivity of the filter to the arbitrary window phase.
     """
+    if cfg.method == "lk_count":
+        tag = {**tag, "timing": 2}  # corrected measurement interval (protocol amendment 2.0)
     key = config_hash({"seq": seq.name, "cfg": asdict(cfg), "tag": tag, "lead": lead,
                        "span": [seq.imu_t[0], seq.imu_t[-1]]})[:20]
     path = cache / f"{seq.name}_{key}.npz" if cache else None

@@ -55,14 +55,14 @@ def log_error_axis(ax) -> None:
 
 
 def architecture() -> None:
-    fig, ax = plt.subplots(figsize=(11, 4.3))
+    fig, ax = plt.subplots(figsize=(12.5, 4.6))
     ax.set(xlim=(0, 110), ylim=(0, 43))
     ax.axis("off")
 
     def box(x, y, w, h, title, body, color="#f4f4f4", edge="#b8b8b8"):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1", fc=color, ec=edge, lw=1))
         ax.text(x + w / 2, y + h - 2.6, title, ha="center", va="center", weight="bold", size=9)
-        ax.text(x + w / 2, y + (h - 4) / 2, body, ha="center", va="center", size=7.6, color=style.MUTED, linespacing=1.35)
+        ax.text(x + w / 2, y + (h - 4) / 2, body, ha="center", va="center", size=7.4, color=style.MUTED, linespacing=1.35)
 
     def arrow(a, b, text="", dy=1.2):
         ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=11, color="#444444", lw=1.3))
@@ -70,18 +70,19 @@ def architecture() -> None:
             ax.text((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + dy, text, ha="center", size=7.4, color=style.MUTED)
 
     box(1, 25, 14, 13, "Event camera", "asynchronous\nbrightness changes")
-    box(22, 25, 17, 13, "Event flow", "windows, count images,\nLucas-Kanade tracks")
+    box(22, 25, 17, 13, "Event flow", "windows, count\nimages, Lucas-\nKanade tracks")
     box(46, 25, 18, 13, "Planar motion fit", "8 parameters,\nrobust fit, compressed\nto 8 rows")
-    box(1, 4, 14, 13, "IMU", "angular rate and\nspecific force, 1 kHz")
+    box(1, 4, 14, 13, "IMU", "angular rate and\nspecific force,\n1 kHz")
     box(22, 4, 17, 13, "Propagation", "velocity, attitude,\nbiases, scene plane")
-    box(46, 4, 18, 13, "Quality indicators", "density, residual, inliers,\ncoverage, temporal change", "#e8f1fd", C["M4"])
+    box(46, 4, 18, 13, "Quality indicators", "density, residual,\ninliers, coverage,\ntemporal change", "#e8f1fd", C["M4"])
     box(73, 14, 17, 15, "Kalman update", "innovation gate,\nadapted noise $\\gamma\\sigma^2$", "#e8f1fd", C["M4"])
-    box(96, 14, 13, 15, "Output", "velocity, attitude,\nuncertainty")
+    box(96, 14, 13, 15, "Output", "velocity,\nattitude,\nuncertainty")
     arrow((15, 31.5), (22, 31.5))
     arrow((39, 31.5), (46, 31.5))
     arrow((15, 10.5), (22, 10.5))
     arrow((55, 25), (55, 17))
-    arrow((64, 31.5), (73, 25), "measurement", 1.8)
+    arrow((64, 31.5), (73, 25))
+    ax.text(69.5, 30.5, "measurement", ha="left", size=7.4, color=style.MUTED)
     arrow((64, 10.5), (73, 18), "$\\gamma$ (M4)", -2.6)
     ax.plot([30.5, 30.5, 81.5], [4, 1.5, 1.5], color="#444444", lw=1.3)
     arrow((81.5, 1.5), (81.5, 14))
@@ -122,17 +123,18 @@ def representations() -> None:
 
 def flow() -> None:
     d = excerpts()
-    fig, axes = plt.subplots(1, 4, figsize=(12, 2.9))
+    fig, axes = plt.subplots(1, 4, figsize=(12, 3))
     for ax, fe in zip(axes, ("count image", "time surface", "voxel grid", "plane fit"), strict=True):
         x = d[f"typical motion/{fe}/flow"]
-        x = x[np.linspace(0, len(x) - 1, min(len(x), 110)).astype(int)]
-        kw = dict(angles="xy", scale_units="xy", scale=12, width=0.006)
+        x = x[np.linspace(0, len(x) - 1, min(len(x), 70)).astype(int)]
+        kw = dict(angles="xy", scale_units="xy", scale=4, width=0.008)
         ax.quiver(x[:, 0], x[:, 1], x[:, 4], x[:, 5], color="#9c9c9c", label="reference", **kw)
         ax.quiver(x[:, 0], x[:, 1], x[:, 2], x[:, 3], color=C["M4"], label="estimate", **kw)
         ax.set(xlim=(0, 346), ylim=(260, 0), xticks=[], yticks=[], aspect="equal")
         ax.set_title({"count image": "LK on count images", "time surface": "LK on time surfaces", "voxel grid": "LK on voxel grids",
                       "plane fit": "Plane fit (normal component)"}[fe])
         ax.grid(False)
+        ax.spines[["top", "right"]].set_visible(True)
     axes[0].legend(loc="upper left", bbox_to_anchor=(0, -0.02), ncols=2)
     fig.tight_layout()
     save(fig, "optical_flow")
@@ -249,7 +251,7 @@ def calibration() -> None:
     for ax, st, title in zip(axes, ("hexacopter", "synthetic"), ("Hexacopter (real)", "Synthetic"), strict=True):
         d = F.runs[(F.runs.stratum == st) & (F.runs.condition == "nominal")]
         ax.plot([45, 100], [45, 100], color=style.MUTED, lw=1.2, ls=(0, (5, 3)))
-        ax.text(70, 74, "ideal", color=style.MUTED, rotation=36, size=8)
+        ax.text(66, 71, "ideal", color=style.MUTED, rotation=36, size=8)
         for m in ("M2", "M3", "M4", "IAE"):
             g = d[d.model == m][[f"coverage_{q}" for q in lv]].mean()
             ax.plot(lv, 100 * g, marker=MK[m], color=C[m], ms=6, mec="white", mew=0.8, label=MODEL_NAMES[m])
@@ -282,7 +284,7 @@ def ablation() -> None:
         ax.axvline(1, color=style.MUTED, lw=1.2, ls=(0, (5, 3)))
     axes[0].set_yticks(range(len(names)), list(names.values()), color=style.INK)
     axes[0].set_ylim(len(names) - 0.4, -0.6)
-    axes[1].legend(loc="lower right", bbox_to_anchor=(1, 1), ncols=2)
+    fig.legend(*axes[1].get_legend_handles_labels(), loc="lower right", bbox_to_anchor=(1, -0.05), ncols=2)
     fig.text(0.01, -0.02, "Marker: geometric mean of three replicates; line: their range.", size=7.5, color=style.MUTED)
     fig.tight_layout()
     save(fig, "ablation")
@@ -321,8 +323,9 @@ def failures() -> None:
     for m in ("M2", "M3", "M4", "IAE"):
         g = r[r.model == m]
         ax.plot(g.vel_dir_err_deg, g.norm_error, MK[m], color=C[m], ms=7, mec="white", mew=0.8, label=MODEL_NAMES[m])
-    ax.set(title="Direction versus size of the error", xlabel="Median direction error (deg)", ylabel=YLAB, yscale="log", xlim=(0, None))
-    ax.legend()
+    ax.set(title="Direction versus size of the error", xlabel="Median direction error (deg)", ylabel=YLAB, xlim=(0, 6))
+    log_error_axis(ax)
+    ax.legend(loc="lower left")
     ax = axes[2]
     syn = F.condition_table(["nominal", "texture_shapes", "texture_repetitive", "texture_stripes"], "synthetic", ["M2", "M3", "M4"])
     for k, m in enumerate(syn.columns):
@@ -348,13 +351,36 @@ def reliability() -> None:
         ax.set(xlim=(-1, 1), xlabel="Spearman correlation with 95 % interval", title=title)
     axes[0].set_yticks(range(len(inds)), ["combined multiplier γ", "density", "residual", "inlier ratio", "coverage", "temporal change"], color=style.INK)
     axes[0].set_ylim(len(inds) - 0.5, -0.5)
-    axes[1].legend(loc="lower right", bbox_to_anchor=(1, 1), ncols=2)
+    fig.legend(*axes[1].get_legend_handles_labels(), loc="lower right", bbox_to_anchor=(1, -0.08), ncols=2)
     fig.tight_layout()
     save(fig, "reliability_indicators")
 
 
+def factorial() -> None:
+    """Post-hoc separation of noise settings and adaptation."""
+    d = pd.read_csv(ROOT / "results" / "exploratory" / "posthoc_factorial.csv")
+    fig, axes = plt.subplots(1, 4, figsize=(12.5, 3.3), sharey=True)
+    cells = [("hexacopter", "nominal"), ("hexacopter", "burst"), ("synthetic", "nominal"), ("synthetic", "burst")]
+    for ax, (st, cond) in zip(axes, cells, strict=True):
+        for fs, m in (("settings_M3", "M3"), ("settings_M4", "M4")):
+            g = d[(d.stratum == st) & (d.condition == cond) & (d.settings == fs)]
+            q = np.exp(g.pivot_table(index="sequence", columns="beta", values="log_error"))
+            ax.plot([0, 1], q.T, color=C[m], lw=0.8, alpha=0.35)
+            ax.plot([0, 1], np.exp(np.log(q).mean()), color=C[m], marker=MK[m], ms=8, lw=2.4, mec="white", mew=1,
+                    label=f"noise settings tuned for {m}")
+        log_error_axis(ax)
+        ax.set(xlim=(-0.25, 1.25), title=f"{'Real' if st == 'hexacopter' else 'Synthetic'}, {'nominal' if cond == 'nominal' else 'intermittent'}")
+        ax.set_xticks([0, 1], ["adaptation\noff", "adaptation\non"])
+    axes[0].set_ylabel(YLAB)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncols=2, bbox_to_anchor=(0.5, -0.09))
+    fig.text(0.01, -0.13, "Post-hoc analysis, designed after the results were known. Thin lines: recordings. Thick lines: geometric mean.",
+             size=7.5, color=style.MUTED)
+    fig.tight_layout()
+    save(fig, "posthoc_factorial")
+
+
 FIGURES = [architecture, representations, flow, flow_accuracy, trajectories, per_sequence_error, robustness, outage, calibration, ablation,
-           pareto, failures, reliability]
+           pareto, failures, reliability, factorial]
 
 if __name__ == "__main__":
     style.apply()

@@ -38,3 +38,4 @@ ignore = ["E741"]
 "dashboard/pages/*" = ["E501"]  # prose captions
 "experiments/make_figures.py" = ["E501"]
 "scripts/build_pdf.py" = ["E501"]
+"scripts/update_numbers.py" = ["E501"]

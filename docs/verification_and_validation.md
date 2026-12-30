@@ -8,7 +8,7 @@
 |---|---|---|
 | Rotations, camera models, planar flow | closed forms, inverses, finite differences | `tests/test_geometry.py` |
 | Event windows, filters, representations, perturbations | conservation, ordering, counts | `tests/test_events.py` |
-| Flow estimators | ideal edges and synthetic scenes with known flow | `tests/test_flow.py` |
+| Flow estimators | ideal edges, synthetic scenes with known flow, time stamp of the measurement under changing rotation | `tests/test_flow.py` |
 | State transition and measurement Jacobians | central differences | `tests/test_estimation.py` |
 | Kalman update | scalar closed form, information form, symmetry, positive definiteness, consider states | `tests/test_estimation.py` |
 | Adaptation | reference point, monotonicity, bounds, `beta = 0` equals M3 | `tests/test_estimation.py` |
@@ -36,8 +36,11 @@
 | Scale collapse of the plane state | long real recording | Gauss-Markov prior |
 | Held IMU sample across gaps | rehearsal of the full plan | bridge with recent mean |
 | Tuning winner dominated by window phase | repeated scoring | replicates and equal budgets |
+| **Count-image flow applied 25 ms late** (after freeze 1) | final audit, while writing the method section | freeze 1 invalidated; new test with changing rotation rate; new tuning and freeze 2 |
+| Filter timing from a mid-flight start (after freeze 1) | implausible update counts | repeated from rest; diverged timings now raise an error |
 
-All were corrected before the protocol was frozen. No defect found later is hidden: see the amendment log of the protocol.
+The first seven were corrected before the protocol was frozen. The last two were found afterwards and are recorded in the amendment log. The timing defect had survived because every earlier flow test used constant
+velocity, which cannot reveal a wrong time stamp.
 
 ## Not verified
 

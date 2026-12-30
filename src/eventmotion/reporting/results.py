@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 from dataclasses import dataclass
 from functools import cached_property
@@ -13,6 +14,7 @@ import pandas as pd
 from eventmotion.utilities.config import ROOT, file_sha256
 
 FROZEN = ROOT / "results" / "frozen"
+POSTHOC = ROOT / "results" / "exploratory" / "posthoc_factorial.csv"
 MODEL_ORDER = ["M0", "M1", "M2", "M3", "M4", "IAE", "M5"]
 MODEL_NAMES = {
     "M0": "M0 inertial only",
@@ -124,6 +126,30 @@ def headline(f: Frozen) -> dict[str, str]:
             out[f"{k}_change"] = f"{100 * (np.exp(t['mean_difference']) - 1):+.0f} %"
         else:
             out[f"{k}_change"] = f"{t['mean_difference']:+.2f}"
+        lo, hi = t["ci95"]
+        if t["metric"] == "log_error":
+            out[f"{k}_ci"] = f"{100 * (np.exp(lo) - 1):+.0f} % to {100 * (np.exp(hi) - 1):+.0f} %"
+        else:
+            out[f"{k}_ci"] = f"{lo:+.2f} to {hi:+.2f}"
+    for st, cond in itertools.product(("hexacopter", "synthetic"), ("nominal", "burst")):
+        c = f.condition_table([cond], st, ["M2", "M3", "M4", "IAE"]).iloc[0]
+        for m, v in c.items():
+            out[f"mean_{m}_{st}_{cond}"] = f"{v:.2f}"
+        d = f.runs[(f.runs.stratum == st) & (f.runs.condition == cond)].groupby("model").coverage_90.mean()
+        g = f.runs[(f.runs.stratum == st) & (f.runs.condition == cond)].groupby("model").gated.mean()
+        for m in ("M3", "M4", "IAE"):
+            out[f"cov90_{m}_{st}_{cond}"] = f"{100 * d[m]:.0f} %"
+            out[f"gated_{m}_{st}_{cond}"] = f"{100 * g[m]:.1f} %"
+    for r in f.stats["H6"]:
+        if r["indicator"] == "gamma" and r["target"] == "relative_error":
+            out[f"h6_{r['sequence']}"] = f"{r['spearman']:.2f}"
+            out[f"h6_ci_{r['sequence']}"] = f"{r['ci95'][0]:.2f} to {r['ci95'][1]:.2f}"
+    if POSTHOC.exists():
+        d = pd.read_csv(POSTHOC)
+        t = np.exp(d.groupby(["stratum", "condition", "settings", "beta"]).log_error.mean())
+        for (st, cond, se, b), v in t.items():
+            if se in ("settings_M3", "settings_M4"):
+                out[f"post_{st}_{cond}_{se[-2:]}_{'on' if b else 'off'}"] = f"{v:.2f}"
     t = f.timing[(f.timing.frontend == "selected") & (f.timing.keep == 1.0) & (f.timing.model == "M4")].iloc[0]
     out["latency_median_ms"], out["latency_p99_ms"] = f"{t.frontend_median_ms:.1f}", f"{t.frontend_p99_ms:.1f}"
     out["real_time_factor"], out["filter_ms"] = f"{t.real_time_factor:.2f}", f"{t.filter_ms:.2f}"

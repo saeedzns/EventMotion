@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+from eventmotion.datasets.synthetic import make_sequence
 from eventmotion.evaluation.metrics import flow_metrics, interpolate_gt
 from eventmotion.events.preprocessing import Events
 from eventmotion.events.representations import voxel_grid
@@ -90,3 +91,20 @@ def test_flow_metrics_empty_and_exact():
     f = np.array([[10.0, 0], [0, 20]])
     r = flow_metrics(f, f)
     assert r["epe"] == 0 and r["outliers"] == 0 and r["angular_deg"] == pytest.approx(0, abs=1e-4)
+
+
+@pytest.mark.parametrize("method", ["lk_count", "lk_time_surface", "lk_voxel"])
+def test_measurement_describes_its_stated_interval(method):
+    """Rotation measured by flow must match the gyroscope averaged over ``[t0, t1]``, not a shifted interval.
+
+    A constant-velocity scene cannot reveal a wrong time stamp, so the rotation rate changes quickly here.
+    """
+    seq = make_sequence(
+        "rich", 5.0, seed=3, motion="rotation", amplitude=2.0, small=True, noise_rate=0.0, gyr_bias=(0, 0, 0)
+    )
+    v = run_frontend(seq.events, seq.camera, FrontendConfig(method=method, window=0.05), 0.6, 4.9)
+    measured = 0.5 * (v.theta[:, 1] - v.theta[:, 3])  # roll rate in the camera frame
+    tc = 0.5 * (v.t0 + v.t1)
+    shifts = np.arange(-0.04, 0.041, 0.005)
+    err = [np.median(np.abs(measured - np.interp(tc + s, seq.gt.t, seq.gt.w_cam[:, 2]))[v.valid]) for s in shifts]
+    assert abs(shifts[int(np.argmin(err))]) < 0.0125
