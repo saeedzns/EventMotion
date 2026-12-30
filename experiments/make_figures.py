@@ -70,7 +70,7 @@ def architecture() -> None:
             ax.text((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + dy, text, ha="center", size=7.4, color=style.MUTED)
 
     box(1, 25, 14, 13, "Event camera", "asynchronous\nbrightness changes")
-    box(22, 25, 17, 13, "Event flow", "windows, count\nimages, Lucas-\nKanade tracks")
+    box(22, 25, 17, 13, "Event flow", "windows, event\nimages, Lucas-\nKanade tracks")
     box(46, 25, 18, 13, "Planar motion fit", "8 parameters,\nrobust fit, compressed\nto 8 rows")
     box(1, 4, 14, 13, "IMU", "angular rate and\nspecific force,\n1 kHz")
     box(22, 4, 17, 13, "Propagation", "velocity, attitude,\nbiases, scene plane")

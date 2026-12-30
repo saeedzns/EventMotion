@@ -117,10 +117,11 @@ tests/, notebooks/, scripts/
 |---|---|
 | Research report | [PDF](reports/EventMotion_Research_Report.pdf), [Markdown](reports/EventMotion_Research_Report.md) |
 | Executive summary | [PDF](reports/EventMotion_Executive_Summary.pdf) |
+| Presentation, infographic, video | [slides](reports/EventMotion_Presentation.pptx), [infographic](media/infographic.png), [video](media/eventmotion_demo.mp4) |
 | Statistics | [Statistical analysis](reports/Statistical_Analysis_Report.md) |
 | Protocol | [Research protocol](docs/research_protocol.md), [experimental design](docs/experimental_design.md) |
 | Background | [Mathematics](docs/mathematical_foundations.md), [literature](docs/literature_review.md), [architecture](docs/architecture.md) |
-| Quality | [Verification](docs/verification_and_validation.md), [limitations](docs/limitations.md), [decisions](docs/DECISION_LOG.md) |
+| Quality | [Verification](docs/verification_and_validation.md), [limitations](docs/limitations.md), [decisions](docs/DECISION_LOG.md), [final audit](docs/FINAL_AUDIT.md), [status](docs/PROJECT_STATUS.md) |
 | Learning | [Owner learning guide](docs/OWNER_LEARNING_GUIDE.md) |
 
 ## Limitations

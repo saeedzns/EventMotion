@@ -12,6 +12,7 @@
 
 ## Method
 
+* **Start from rest.** The filter assumes zero initial velocity. The start and end of motion in each recording were found with reference data; a deployed system would need its own detection.
 * **Planar scene.** One plane represents the scene in each window. Indoor scenes with depth structure violate this, and the resulting bias is not visible to the reliability indicators.
 * **Scale depends on inertial excitation.** With a single camera, metric scale is observable only while the platform accelerates. At nearly constant velocity (typical for a car) it is not recoverable,
   whatever weighting is used.

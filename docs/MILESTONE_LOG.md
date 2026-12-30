@@ -34,4 +34,21 @@ All work was done by an AI assistant following the owner's written brief. Times 
 
 ## M7 Experimental evaluation
 * **Work:** tuning on development data, full rehearsal, protocol freeze, confirmatory runs, flow evaluation, profiling. **Files:** `experiments/`, `configs/`, `results/`.
-* **Verification:** the protocol commit was pushed before any estimator ran on a test recording. **Commits:** `ab4c6ba` (freeze); results: see `PROJECT_STATUS.md`.
+* **Verification:** the protocol commit was pushed before any estimator ran on a test recording. **Commits:** `ab4c6ba` (freeze 1).
+* **Defect found later:** a 25 ms timing error. Freeze 1 withdrawn, tuning and evaluation repeated. **Commits:** `12a9d20` (freeze 2 settings) and the following one (results).
+
+## M8 Statistical analysis
+* **Work:** block bootstrap, sign-flip tests with Holm correction, calibration, indicator correlations, exploratory factorial, failure analysis. **Files:** `experiments/analyse.py`, `experiments/posthoc_factorial.py`, `reports/`.
+* **Verification:** statistics recomputed by tests; false-positive simulation. **Result:** H1 not supported; H3, H6, H7 supported; H1s, H4, H5 significant against M4; H2 not supported.
+* **Risk:** two primary recordings; settings and adaptation confounded.
+
+## M9 Dashboard and communication
+* **Work:** eight-page dashboard, 14 figures, infographic, social preview, slides, video. **Files:** `dashboard/`, `figures/`, `media/`, `reports/EventMotion_Presentation.pptx`.
+* **Verification:** every page run by automated tests and viewed; displayed numbers come from `results/frozen`.
+
+## M10 Documentation and learning guide
+* **Work:** report, executive summary, statistics, reproducibility and learning guide. **Verification:** numbers in documents compared with frozen values; links and citation keys tested.
+* **Outstanding:** all learning activities of the owner.
+
+## M11 Final verification and publication
+* **Work:** audit (`FINAL_AUDIT.md`), test of a fresh clone, merge into `main`, release. **Result:** see `PROJECT_STATUS.md`.

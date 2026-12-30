@@ -1,4 +1,4 @@
-from dataclasses import replace
+from dataclasses import fields, replace
 
 import numpy as np
 import pytest
@@ -264,3 +264,17 @@ def test_imu_gaps_are_bridged_with_the_recent_mean():
     i = np.searchsorted(ti, 0.55) - 1  # sample held over the gap
     np.testing.assert_allclose(a[i], acc[449:500].mean(0), atol=0.5)
     assert np.all(np.diff(ti) > 0) and len(ti) == keep.sum() + 1 == len(g)
+
+
+@pytest.mark.parametrize("model", ["M0", "M1", "M2", "M3", "M4", "M5", "IAE"])
+def test_estimates_do_not_depend_on_reference_data(model):
+    """Replacing every reference quantity must leave measurements and estimates bit-identical."""
+    a = make_sequence("rich", 3.0, seed=5, small=True)
+    b = make_sequence("rich", 3.0, seed=5, small=True)
+    for f in fields(b.gt):
+        x = getattr(b.gt, f.name)
+        if isinstance(x, np.ndarray) and x.dtype.kind == "f":
+            setattr(b.gt, f.name, np.full_like(x, 1e3))
+    fe = FrontendConfig(method="lk_time_surface", window=0.08)
+    ta, tb = (run(s, run_frontend(s.events, s.camera, fe, 0.02, 2.9), model) for s in (a, b))
+    assert np.array_equal(ta.v, tb.v, equal_nan=True) and np.array_equal(ta.R, tb.R, equal_nan=True)

@@ -47,6 +47,16 @@ python experiments/profile_compute.py --out runs/profile                       #
 python experiments/analyse.py --runs runs --out /tmp/frozen_check
 ```
 
+## Figures, documents and media
+
+```bash
+python experiments/make_figures.py && python scripts/update_numbers.py        # figures; numbers in README and reports
+python scripts/build_pdf.py reports/EventMotion_Research_Report.md --citations # needs pandoc and Chromium
+python scripts/build_pdf.py reports/EventMotion_Executive_Summary.md --compact
+python scripts/build_media.py && python scripts/build_demo_video.py            # need Chromium and ffmpeg
+python scripts/export_headline.py > /tmp/n.json && node scripts/build_presentation.js /tmp/n.json   # needs pptxgenjs
+```
+
 ## What to expect
 
 * Random numbers are seeded and the code is deterministic on one machine and one set of library versions.
