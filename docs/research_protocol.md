@@ -105,3 +105,6 @@ No run is excluded because of its result. Software errors are recorded as failur
 
 | Date | Version | Change | Reason | Affects confirmatory status? |
 |---|---|---|---|---|
+| 2026-12-30 | 1.1 | `profile_compute.py` starts at rest and uses 40 s instead of 20 s; aborts if a filter diverges | the first version started in mid-flight although the filter assumes zero initial velocity, so two filters broke down and their time was meaningless | no: timing only, no accuracy result changed |
+
+Post-hoc analyses, designed after the results were known and therefore outside the confirmatory plan: `experiments/posthoc_factorial.py` (`results/exploratory/posthoc_factorial.csv`), which separates noise settings from adaptation.

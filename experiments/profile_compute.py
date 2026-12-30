@@ -36,7 +36,9 @@ def measure(args) -> list[dict]:
     if keep < 1:
         seq = perturb_events(seq, {"keep": keep}, 0)
     cfg = FrontendConfig(**fe)
-    t0 = seq.events.t[0] + 3.0
+    # Start at rest, as in the evaluation: the filter assumes zero initial velocity, and the time of a run
+    # that breaks down early is meaningless.
+    t0 = max(seq.events.t[0], seq.imu_t[0]) + 0.5
     run_frontend(seq.events, seq.camera, cfg, t0, t0 + 1.0)  # compile
     base = proc.memory_info().rss
     lat, wall, cpu = [], [], []
@@ -56,7 +58,9 @@ def measure(args) -> list[dict]:
     for model in ("M0", "M1", "M2", "M3", "M4", "M5"):
         s = sel["models"][{"M0": "M3", "M5": "M4"}.get(model, model)]
         fc = FusionConfig(**{**sel["base"], **s, "refs": tuple(sel["refs"]), "init_std": tuple(sel["base"]["init_std"])})
-        run_model(model, imu, vis, fc, seq.R_ci, seq.camera.fx)
+        tr0 = run_model(model, imu, vis, fc, seq.R_ci, seq.camera.fx)
+        if not np.isfinite(tr0.v).all():
+            raise RuntimeError(f"{model} diverged during profiling of {label}; timing would be meaningless")
         tt = []
         for _ in range(5):
             w0 = time.perf_counter()
@@ -78,7 +82,7 @@ def main() -> None:
     ap.add_argument("--sequence", default="indoor_flying2")
     ap.add_argument("--models", type=Path, default=ROOT / "configs" / "models_frozen.json")
     ap.add_argument("--plan", type=Path, default=ROOT / "configs" / "benchmark.yaml")
-    ap.add_argument("--seconds", type=float, default=20.0)
+    ap.add_argument("--seconds", type=float, default=40.0)
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--out", type=Path, default=ROOT / "runs" / "profile")
     a = ap.parse_args()
