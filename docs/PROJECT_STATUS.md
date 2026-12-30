@@ -15,6 +15,15 @@ Version 1.0.0, 30 December 2026.
 | Independent review | none | **outstanding** |
 | Owner validation and learning | guide available | **outstanding** |
 
+## Verification of the release
+
+| Check | Result |
+|---|---|
+| Fresh clone, installation, lint, tests, smoke test | passed on Python 3.11 and 3.13 (112 tests each) |
+| Level 2 of `reproducibility.md` (download, conversion, nominal runs of indoor flying 2) | checksums identical; all 54 estimator runs within 0.0003 % of the frozen velocity error, on the same machine type |
+| GitHub Actions | **not confirmed.** Runs had been queued without a runner since 18:45 UTC on 30 December 2026. The steps of the workflow were run by hand instead (first row). Current state: [Actions page](https://github.com/saeedzns/EventMotion/actions) |
+| Container image | `Dockerfile` provided, **not built**: no Docker daemon in the development environment |
+
 ## Branches
 
 Development takes place on `research/eventmotion-development`. It is merged into `main` with a merge commit; both branches are kept. History is never rewritten.
