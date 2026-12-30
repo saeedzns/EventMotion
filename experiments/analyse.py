@@ -83,7 +83,8 @@ def compare_real(df: pd.DataFrame, stratum: str, condition: str, a: str, b: str)
         rec["change_percent"] = 100 * (np.exp(rec["log_ratio"]) - 1)
         ok = all(isinstance(x, list) and len(x) > 1 for x in [*A.blocks, *B.blocks])
         if ok and not (A.diverged.any() or B.diverged.any()):
-            rec["log_ratio_blocks"], lo, hi = st.paired_block_ratio(A.blocks.tolist(), B.blocks.tolist())
+            n = min(map(len, [*A.blocks, *B.blocks]))  # the last block can be missing for one window phase
+            rec["log_ratio_blocks"], lo, hi = st.paired_block_ratio([x[:n] for x in A.blocks], [x[:n] for x in B.blocks])
             rec["ci95"] = [lo, hi]
         else:
             rec["ci95"] = None  # at least one diverged replicate: no interval, the capped value is reported

@@ -1,0 +1,113 @@
+{
+ "created": "2026-12-30T20:25:29+00:00",
+ "status": "frozen",
+ "run_commit": "12a9d206af1197cb986ee4cdbc1f9b8078d41f84",
+ "analysis_commit": "12a9d206af1197cb986ee4cdbc1f9b8078d41f84",
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pandas": "3.1.2",
+   "numba": "0.68.1",
+   "opencv-python-headless": "5.1.0.95",
+   "matplotlib": "3.11.2",
+   "PyYAML": "6.0.5"
+  },
+  "code_commit": "12a9d206af1197cb986ee4cdbc1f9b8078d41f84"
+ },
+ "profiling_environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pandas": "3.1.2",
+   "numba": "0.68.1",
+   "opencv-python-headless": "5.1.0.95",
+   "matplotlib": "3.11.2",
+   "PyYAML": "6.0.5"
+  },
+  "code_commit": "12a9d206af1197cb986ee4cdbc1f9b8078d41f84",
+  "threads": 1
+ },
+ "configuration_sha256": {
+  "configs/benchmark.yaml": "4919e04582064040c6b4ee090f8ce7e24331e559ac8f2632480403d2ead090f9",
+  "configs/models_frozen.json": "5e0932ddcfdc4955504d486be156d08aed4276a5666d66b4510f3c4e5de406c0",
+  "data/manifests/sequences.json": "978df2493422113d44ab3e08cfbb3d73dee92711e1a9ebc608b891d0c9cb455a"
+ },
+ "settings_hash": "a6fb1391d94f1789c4e92b7c6e17c55b81450b92352c066f1d8fcbdd68bd2ef8",
+ "plan_hash": "d90b843bb24e3c8091af98cfa96f623865f6ab3010773d9b441420563ed0f262",
+ "jobs": 432,
+ "runs": 1698,
+ "runs_with_software_error": 0,
+ "diverged_runs": 53,
+ "failed_runs": 379,
+ "excluded_runs": 0,
+ "datasets": {
+  "hexacopter": {
+   "sequences": [
+    "indoor_flying2",
+    "indoor_flying3"
+   ],
+   "init_inv_depth": 0.7,
+   "real": true
+  },
+  "car": {
+   "sequences": [
+    "outdoor_day1",
+    "outdoor_night1",
+    "outdoor_night2",
+    "outdoor_night3"
+   ],
+   "init_inv_depth": 0.15,
+   "real": true
+  },
+  "synthetic": {
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112
+   ],
+   "init_inv_depth": 0.7,
+   "real": false
+  }
+ },
+ "replicates": 3,
+ "bootstrap_seed": 0,
+ "files": {
+  "blocks.json": "6c453b8be54fd8f40f60b91e3326bfac220891ad24f419b4a9d3ce38f5694ce5",
+  "flow_summary.csv": "30459f21a8d4b6c49459d622025b0fffb1a2f9165aa88891133980301754986b",
+  "flow_windows.csv": "800d8dacb894128334b7fa0bf933926a286fe448c0a15187e32bf693c6546196",
+  "runs.csv": "57fa846c8f3d31c07d8279e58d908957e25dc74dc05d165d3e079be89186f7e5",
+  "series/car__outdoor_day1__nominal__r0.npz": "ed9b37125fc7053134f553a38d41590b267b0fa7a2219596eecee429b1970200",
+  "series/car__outdoor_night1__nominal__r0.npz": "ffe3a848e316b76ceede0ca01aa0a4895a35412384c07815aeb3e27210b3b559",
+  "series/car__outdoor_night2__nominal__r0.npz": "72bf6f55a28b27ce90bebcb38ef5fb8a6b03d0782ba450767792422cc385d6e2",
+  "series/car__outdoor_night3__nominal__r0.npz": "527be53a5eb8e78dc77249c6dcbf8ce427884387d5ab275ce41a2cf6b8b2d4dd",
+  "series/hexacopter__indoor_flying2__burst__r0.npz": "780ec3236e6db08c33d19bcfadd159bd148867034196551e0c60d53bdbca985e",
+  "series/hexacopter__indoor_flying2__nominal__r0.npz": "12acac36f36008b0623c033cb99767e8eac1eefa4bd69072937b64fe24ca7ba3",
+  "series/hexacopter__indoor_flying2__outage_2s__r0.npz": "95bc031117a27656fa5768692e9a92228ed5c64637df6f41ddac63c0d200fd88",
+  "series/hexacopter__indoor_flying3__burst__r0.npz": "780eae78ee5ca03bd8791abd71a8221710e26ff1c184c1eef5812dda864add89",
+  "series/hexacopter__indoor_flying3__nominal__r0.npz": "6b84ba21b76b60df886a54812b57661d0fa7999dd4fbf0de4120ba14443e3da2",
+  "series/hexacopter__indoor_flying3__outage_2s__r0.npz": "c04c43566c2924e30918ba4eb53e18a07848444b507fa5c8bf6a828f409141a2",
+  "series/synthetic__101__burst__r0.npz": "6dd791cbb43e082d35e97791397abd1316b2f4a3a34b62d4baa35e33dbf8a0c2",
+  "series/synthetic__101__nominal__r0.npz": "4c35fd17464a422cb0e388c25c5d888b1cf11fd2185930551d9cca3c675b97c4",
+  "series/synthetic__102__burst__r0.npz": "f7e13032c9a7de9b4b6fb31404ed2ba4f77bdf0f2d4052c3f7e601b1436b78be",
+  "series/synthetic__102__nominal__r0.npz": "6cac8a54a2ea87d8268c143b2e5cf8b4d654b009ef88ed0816af1efc0aec9c2a",
+  "statistics.json": "86366ad1cb79e5357f2d14ccfc224d34b261a309404801da5dbcdd37c6b7b9a3",
+  "timing.csv": "b81adf7f3477b97b225e85ec93d1916fe8c1e0119fe3c43e32b2f5b60ab1722b"
+ },
+ "history": []
+}

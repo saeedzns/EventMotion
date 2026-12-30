@@ -331,7 +331,8 @@ Write `kf_owner.py` **from Module 8 only**. Do not open or copy `fusion/eskf.py`
 2. **Measurement update.** Derive `S`, `K` and the Joseph form from the requirement that `K` minimises `trace(P+)`.
 3. **Measurement covariance.** Run M3 with `sigma_flow` multiplied by 0.1, 1 and 10 on a synthetic sequence. Predict accuracy, NIS and NEES *before* running.
 4. **Coordinate-frame errors.** Ask someone to transpose `R_ci`, negate the gyroscope, or swap two camera axes in a copy of the code without telling you which. Identify the fault from plots alone.
-5. **Timestamp misalignment.** Run with `time_offset` 0 and 50 ms. Show that the extra error correlates with acceleration or angular rate rather than with speed.
+5. **Timestamp misalignment.** Run with `time_offset` 0 and 50 ms. Show that the extra error correlates with acceleration or angular rate rather than with speed. Then explain why the 25 ms error of freeze 1
+   (`results/superseded/README.md`) could not be found with a constant-velocity test, and what `test_measurement_describes_its_stated_interval` does differently.
 6. **Trajectory plot.** Using the dashboard's trajectory page, explain for one sequence which part of the position error is initial heading, which is scale and which is drift.
 7. **Adaptive failure.** Give two mechanisms by which M4 can be worse than M3, and find frozen evidence for or against each.
 8. **Reproduction.** Reproduce at least one frozen result with `docs/reproducibility.md` and report the difference.
