@@ -11,8 +11,8 @@ import re
 from eventmotion.reporting.results import Frozen, headline
 from eventmotion.utilities.config import ROOT
 
-DOCS = ["README.md", *(f"reports/{n}.md" for n in ("findings", "EventMotion_Research_Report", "Statistical_Analysis_Report",
-                                                   "EventMotion_Executive_Summary"))]
+REPORTS = ("findings", "EventMotion_Research_Report", "Statistical_Analysis_Report", "EventMotion_Executive_Summary")
+DOCS = ["README.md", *(f"reports/{n}.md" for n in REPORTS)]
 
 
 def main() -> None:

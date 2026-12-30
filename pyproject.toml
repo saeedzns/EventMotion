@@ -18,7 +18,7 @@ dependencies = [
 [project.optional-dependencies]
 dashboard = ["streamlit>=1.35", "plotly>=5.20"]
 dev = ["pytest>=8", "pytest-xdist>=3", "ruff>=0.5"]
-docs = ["reportlab>=4", "python-pptx>=1.0", "pillow>=10"]
+docs = ["python-pptx>=1.0", "pillow>=10"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -37,3 +37,4 @@ ignore = ["E741"]
 [tool.ruff.lint.per-file-ignores]
 "dashboard/pages/*" = ["E501"]  # prose captions
 "experiments/make_figures.py" = ["E501"]
+"scripts/build_pdf.py" = ["E501"]
