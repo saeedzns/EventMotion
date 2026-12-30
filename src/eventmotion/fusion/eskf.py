@@ -9,7 +9,7 @@ from numba import njit
 
 from eventmotion.geometry.planar_motion import theta_and_jacobian
 from eventmotion.geometry.so3 import gravity_aligned_rotation, orthonormalise, skew, so3_exp
-from eventmotion.imu.propagation import GRAVITY, preprocess_imu, process_noise, propagate_state, transition
+from eventmotion.imu.propagation import GRAVITY, preprocess_imu, propagate_covariance, propagate_state, transition
 from eventmotion.optical_flow.frontend import VisualMeasurements
 from eventmotion.uncertainty.reliability import INDICATORS, covariance_multiplier, flow_change, qualities
 
@@ -134,9 +134,8 @@ def _run(
             dt = t_next - t
             F = transition(v, R, ba, bg, m, acc[i], gyr[i], dt, R_ci, use_vision, rate)
             p, v, R, m = propagate_state(p, v, R, ba, bg, m, acc[i], gyr[i], dt, R_ci, use_vision, rho0, rate)
-            P = F @ P @ F.T + process_noise(dt, q)
+            P = propagate_covariance(P, F, dt, q)
             t = t_next
-        P = 0.5 * (P + P.T)
         if not (np.isfinite(P).all() and np.isfinite(v).all() and np.abs(P).max() < 1e12):
             o_p[k:], o_v[k:] = np.nan, np.nan  # diverged: report as failure
             for j in range(k, n):

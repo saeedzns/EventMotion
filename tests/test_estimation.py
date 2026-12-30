@@ -8,7 +8,13 @@ from eventmotion.evaluation.metrics import evaluate
 from eventmotion.fusion.eskf import FusionConfig, _measurement_jacobian, kalman_update, window_mean
 from eventmotion.fusion.models import model_config, run_model
 from eventmotion.geometry.so3 import so3_exp, so3_log
-from eventmotion.imu.propagation import preprocess_imu, process_noise, propagate_state, transition
+from eventmotion.imu.propagation import (
+    preprocess_imu,
+    process_noise,
+    propagate_covariance,
+    propagate_state,
+    transition,
+)
 from eventmotion.optical_flow.frontend import FrontendConfig, run_frontend
 from eventmotion.uncertainty.reliability import covariance_multiplier, qualities
 
@@ -45,6 +51,15 @@ def _boxplus(x, d):
 
 def _boxminus(a, b):
     return np.concatenate([a[0] - b[0], a[1] - b[1], so3_log(b[2].T @ a[2]), a[3] - b[3], a[4] - b[4], a[5] - b[5]])
+
+
+def test_sparse_covariance_propagation_equals_dense(rng):
+    A, q = rng.normal(size=(18, 18)), np.abs(rng.normal(size=5))
+    P, v = A @ A.T, rng.normal(size=(7, 3))
+    F = transition(v[0], so3_exp(v[1]), v[2], v[3], v[4], v[5], v[6], 0.01, so3_exp(v[1]), True, 0.1)
+    N = propagate_covariance(P, F, 0.01, q)
+    np.testing.assert_allclose(N, F @ P @ F.T + process_noise(0.01, q), rtol=1e-10, atol=1e-10)
+    assert np.array_equal(N, N.T)
 
 
 def test_transition_matrix_matches_finite_differences(rng):

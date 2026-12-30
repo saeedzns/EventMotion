@@ -75,6 +75,45 @@ def process_noise(dt, q):
     return Q
 
 
+# Non-identity structure of ``transition``: (row, column) indices of the 3x3 blocks that differ from the identity.
+_BLOCKS = np.array([[0, 1], [1, 2], [1, 3], [2, 2], [2, 4], [5, 1], [5, 2], [5, 4], [5, 5]])
+
+
+@njit(cache=True)
+def propagate_covariance(P: np.ndarray, F: np.ndarray, dt: float, q: np.ndarray) -> np.ndarray:
+    """``F P F^T + Q`` exploiting the sparsity of :func:`transition`; the result is exactly symmetric."""
+    A = P.copy()  # A = F P = P + (F - I) P
+    for b in range(len(_BLOCKS)):
+        r, c = 3 * _BLOCKS[b, 0], 3 * _BLOCKS[b, 1]
+        for i in range(3):
+            for k in range(3):
+                f = F[r + i, c + k] - (1.0 if r + i == c + k else 0.0)
+                for j in range(18):
+                    A[r + i, j] += f * P[c + k, j]
+    N = A.copy()  # N = A F^T = A + A (F - I)^T
+    for b in range(len(_BLOCKS)):
+        r, c = 3 * _BLOCKS[b, 0], 3 * _BLOCKS[b, 1]
+        for j in range(18):
+            for i in range(3):
+                for k in range(3):
+                    N[j, r + i] += A[j, c + k] * (F[r + i, c + k] - (1.0 if r + i == c + k else 0.0))
+    for k in range(3):
+        N[k, k] += q[0] ** 2 * dt**3 / 3
+        N[3 + k, 3 + k] += q[0] ** 2 * dt
+        N[k, 3 + k] += q[0] ** 2 * dt**2 / 2
+        N[3 + k, k] += q[0] ** 2 * dt**2 / 2
+        N[6 + k, 6 + k] += q[1] ** 2 * dt
+        N[9 + k, 9 + k] += q[2] ** 2 * dt
+        N[12 + k, 12 + k] += q[3] ** 2 * dt
+        N[15 + k, 15 + k] += q[4] ** 2 * dt
+    for i in range(18):
+        for j in range(i):
+            m = 0.5 * (N[i, j] + N[j, i])
+            N[i, j] = m
+            N[j, i] = m
+    return N
+
+
 def fill_gaps(
     t: np.ndarray, acc: np.ndarray, gyr: np.ndarray, max_gap: float = 0.005, average: float = 0.05
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
