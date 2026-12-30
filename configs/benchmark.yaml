@@ -1,6 +1,6 @@
 # Frozen evaluation plan. Every condition states what differs from the nominal condition; everything else is shared.
 # Replicate r in {0,1,2} uses perturbation seed r and window phase r/3.
-version: 1
+version: 2
 replicates: 3
 strata:
   hexacopter: {sequences: [indoor_flying2, indoor_flying3], init_inv_depth: 0.7, real: true}
@@ -55,7 +55,7 @@ conditions:
   offset_+50ms: {group: G, strata: [hexacopter], time_offset: 0.05}
 
   window_30ms: {group: H, strata: [hexacopter], frontend: {window: 0.03}}
-  window_80ms: {group: H, strata: [hexacopter], frontend: {window: 0.08}}
+  window_50ms: {group: H, strata: [hexacopter], frontend: {window: 0.05}}
   window_count_15k: {group: H, strata: [hexacopter], frontend: {window_mode: count, window_count: 15000}}
   window_adaptive_15k: {group: H, strata: [hexacopter], frontend: {window_mode: adaptive, window_count: 15000}}
   rate_half: {group: H, strata: [hexacopter], stride: 2}
@@ -78,5 +78,5 @@ ablation_conditions: [nominal, burst]
 # Front-end comparison with each front end's best development window (M3 and M4 at their frozen settings).
 frontend_ablation:
   fe_lk_voxel: {method: lk_voxel, window: 0.08}
-  fe_lk_time_surface: {method: lk_time_surface, window: 0.08}
+  fe_lk_count: {method: lk_count, window: 0.03}
   fe_plane_fit: {method: plane_fit, window: 0.05, refractory: 0.01, min_points: 9, max_rms: 0.2}

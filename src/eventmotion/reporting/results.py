@@ -160,13 +160,20 @@ def headline(f: Frozen) -> dict[str, str]:
     return out
 
 
+METHOD_NAMES = {
+    "lk_count": "LK on count images",
+    "lk_voxel": "LK on voxel grids",
+    "lk_time_surface": "LK on time surfaces",
+    "plane_fit": "Plane fitting (normal flow)",
+}
+SELECTED = json.loads((ROOT / "configs" / "models_frozen.json").read_text())["frontend"]
+WINDOW_MS = round(1e3 * SELECTED["window"])
+OTHER_WINDOWS_MS = [w for w in (30, 50, 80) if w != WINDOW_MS]
 FRONTEND_NAMES = {
-    "selected": "LK on count images (selected)",
-    "fe_lk_voxel": "LK on voxel grids",
-    "fe_lk_time_surface": "LK on time surfaces",
+    "selected": f"{METHOD_NAMES[SELECTED['method']]} (selected)",
+    **{f"fe_{m}": METHOD_NAMES[m] for m in METHOD_NAMES if m not in (SELECTED["method"], "plane_fit")},
     "fe_plane_fit": "Plane fitting (normal flow)",
-    "selected_30ms": "LK on count images, 30 ms",
-    "selected_80ms": "LK on count images, 80 ms",
+    **{f"selected_{w}ms": f"{METHOD_NAMES[SELECTED['method']]}, {w} ms" for w in OTHER_WINDOWS_MS},
 }
 
 _FUSION = ["M2", "M3", "M4"]
@@ -219,9 +226,8 @@ SWEEPS = {
     ),
     "H: Windows and update rate": dict(
         conditions=[
-            "window_30ms",
             "nominal",
-            "window_80ms",
+            *(f"window_{w}ms" for w in OTHER_WINDOWS_MS),
             "window_count_15k",
             "window_adaptive_15k",
             "rate_half",
@@ -230,7 +236,8 @@ SWEEPS = {
         numeric=False,
         label="Condition",
         models=_FUSION,
-        x=["30 ms", "50 ms (nominal)", "80 ms", "15k events", "adaptive 15k", "every 2nd", "every 4th"],
+        x=[f"{WINDOW_MS} ms (nominal)", *(f"{w} ms" for w in OTHER_WINDOWS_MS), "15k events",
+           "adaptive 15k", "every 2nd", "every 4th"],
     ),
 }
 
@@ -241,15 +248,14 @@ def efficiency_table(f: Frozen) -> pd.DataFrame:
         ("selected", 1.0): "nominal",
         ("selected", 0.25): "density_0.25",
         ("selected", 0.05): "density_0.05",
-        ("selected_30ms", 1.0): "window_30ms",
-        ("selected_80ms", 1.0): "window_80ms",
-        **{(k, 1.0): k for k in ("fe_lk_voxel", "fe_lk_time_surface", "fe_plane_fit")},
+        **{(f"selected_{w}ms", 1.0): f"window_{w}ms" for w in OTHER_WINDOWS_MS},
+        **{(k, 1.0): k for k in FRONTEND_NAMES if k.startswith("fe_")},
     }
     err = f.condition_table(list(link.values()), "hexacopter", ["M3", "M4"])
     rows = []
     for (fe, keep), cond in link.items():
         d = f.timing[(f.timing.frontend == fe) & (f.timing.keep == keep) & (f.timing.model == "M4")].iloc[0]
-        label = FRONTEND_NAMES[fe].replace(" (selected)", ", 50 ms") + (
+        label = FRONTEND_NAMES[fe].replace(" (selected)", f", {WINDOW_MS} ms") + (
             "" if keep == 1 else f", {100 * keep:.0f} % of events"
         )
         rows.append(

@@ -88,8 +88,8 @@ def main() -> None:
     a = ap.parse_args()
     sel, plan = json.loads(a.models.read_text()), load_config(a.plan)
     fes = [("selected", sel["frontend"], 1.0), ("selected", sel["frontend"], 0.25), ("selected", sel["frontend"], 0.05),
-           ("selected_30ms", {**sel["frontend"], "window": 0.03}, 1.0),
-           ("selected_80ms", {**sel["frontend"], "window": 0.08}, 1.0),
+           *((f"selected_{w}ms", {**sel["frontend"], "window": w / 1e3}, 1.0) for w in (30, 50, 80)
+             if abs(w / 1e3 - sel["frontend"]["window"]) > 1e-6),
            *((k, fe, 1.0) for k, fe in plan["frontend_ablation"].items())]
     rows = []
     for label, fe, keep in fes:  # strictly one after another: timing must not compete for cores

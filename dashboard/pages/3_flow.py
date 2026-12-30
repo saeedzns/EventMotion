@@ -42,7 +42,7 @@ if fe == "plane fit":
     )
 else:
     err = np.linalg.norm(x[:, 2:4] - x[:, 4:6], axis=1)
-    c1.caption("Arrows show displacement over 50 ms.")
+    c1.caption("Arrows show displacement over 50 ms, whatever the window length.")
 c2.metric("Median error in this window", f"{np.median(err):.0f} px/s")
 c2.metric("Median reference speed", f"{np.median(np.linalg.norm(x[:, 4:6], axis=1)):.0f} px/s")
 h = go.Figure(go.Histogram(x=err, nbinsx=30, marker_color="#257de0"))

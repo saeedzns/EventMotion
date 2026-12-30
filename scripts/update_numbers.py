@@ -114,8 +114,8 @@ def calibration() -> str:
 def factorial() -> str:
     d = pd.read_csv(POSTHOC)
     d["cell"] = d.stratum.map({"hexacopter": "real", "synthetic": "synthetic"}) + ", " + d.condition.replace("burst", "intermittent")
-    d["variant"] = (d.settings.str.replace("settings_", "").str.replace("_acc_noise_", " with acc. noise ").str.replace("_sigma_", " with flow noise ")
-                    .str.replace("_bias_walk_", " with bias walk ") + d.beta.map({0.0: ", adaptation off", 0.5: ", adaptation on"}))
+    d["variant"] = (d.settings.str.replace("settings_", "").str.replace("_of_M3", " of M3").str.replace("M4_", "M4 with ")
+                    + np.where(d.beta == 0, ", adaptation off", ", adaptation on"))
     t = np.exp(d.pivot_table(index="variant", columns="cell", values="log_error"))
     t["coverage at 90 %, real nominal"] = d[d.cell == "real, nominal"].groupby("variant").coverage_90.mean()
     return md(t, "Settings tuned for")

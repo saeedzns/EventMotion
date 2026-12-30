@@ -23,7 +23,8 @@ h1 { font-size: 19pt; line-height: 1.2; margin: 0 0 6pt; }
 h2 { font-size: 13.5pt; margin: 18pt 0 5pt; border-bottom: 1px solid #d5d5d5; padding-bottom: 2pt; break-after: avoid; }
 h3 { font-size: 11pt; margin: 12pt 0 3pt; break-after: avoid; }
 p { margin: 0 0 6pt; } a { color: #1757ac; text-decoration: none; }
-table { border-collapse: collapse; width: 100%; font-size: 8.4pt; margin: 6pt 0 9pt; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 8.4pt; margin: 6pt 0 9pt; }
+tr { break-inside: avoid; } thead { break-after: avoid; }
 th { text-align: left; border-bottom: 1.2px solid #191919; padding: 3pt 5pt; vertical-align: bottom; }
 td { border-bottom: 1px solid #e4e4e4; padding: 2.6pt 5pt; vertical-align: top; }
 figure { margin: 8pt 0 10pt; break-inside: avoid; } img { max-width: 100%; }
@@ -63,6 +64,7 @@ def main() -> None:
             "-s",
             "--embed-resources",
             "--mathml",
+            "--columns=10000",
             "--metadata",
             f"pagetitle={src.stem.replace('_', ' ')}",
             "--css",

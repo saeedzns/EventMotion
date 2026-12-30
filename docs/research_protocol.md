@@ -99,13 +99,13 @@ No run is excluded because of its result. Software errors are recorded as failur
 * A rehearsal of the full plan on `indoor_flying4` showed that gated filters tuned on clean data failed badly under degradation. Degraded development conditions were added to the
   objective, the gate's lock-out recovery was redesigned (five variants compared on development data and synthetic upsets), and inertial gaps are bridged by a recent mean.
 
-* The two best front ends of the first stage went through the second stage; count-image Lucas-Kanade (50 ms) had the better M3 score (-0.615 against -0.399) and is used for all models.
+* The two best front ends of the first stage went through the second stage, and the one with the better M3 score is used for all models. Version 1 selected count images (50 ms), version 2 time surfaces (80 ms).
 
 ## 11. Amendments
 
 | Date | Version | Change | Reason | Affects confirmatory status? |
 |---|---|---|---|---|
 | 2026-12-30 | 1.1 | `profile_compute.py` starts at rest and uses 40 s instead of 20 s; aborts if a filter diverges | the first version started in mid-flight although the filter assumes zero initial velocity, so two filters broke down and their time was meaningless | no: timing only, no accuracy result changed |
-| 2026-12-30 | **2.0** | Flow from count images is now assigned to the interval between the two window centres it was tracked over, instead of the later window (25 ms error). Freeze 1 is invalid and archived in `results/superseded/v1`. Tuning is repeated on development data with the unchanged procedure; plan, hypotheses, decision rule and analysis stay the same | defect found in the final audit; confirmed on development and synthetic data only | **yes**: the correction was made after the results of version 1 were known. The evaluation is a corrected repetition, not an untouched first test. The only freedom used was the correction itself |
+| 2026-12-30 | **2.0** | Flow from count images is now assigned to the interval between the two window centres it was tracked over, instead of the later window (25 ms error). Freeze 1 is invalid and archived in `results/superseded/v1`. Tuning is repeated on development data with the unchanged procedure; plan, hypotheses, decision rule and analysis stay the same | defect found in the final audit; confirmed on development and synthetic data only | **yes**: the correction was made after the results of version 1 were known. The evaluation is a corrected repetition, not an untouched first test. The only freedom used was the correction itself. Repeating the tuning procedure selected time surfaces with 80 ms windows (M3 score -0.545, against -0.399 for voxel grids, the other finalist). The window and front-end comparisons were adjusted so that they again contain the alternatives to the selected method |
 
-Post-hoc analyses, designed after the results were known and therefore outside the confirmatory plan: `experiments/posthoc_factorial.py` (`results/exploratory/posthoc_factorial.csv`), which separates noise settings from adaptation.
+Exploratory analysis outside the confirmatory plan: `experiments/posthoc_factorial.py` (`results/exploratory/posthoc_factorial.csv`) separates noise settings from adaptation. It was designed after the results of version 1 were known and before those of version 2.

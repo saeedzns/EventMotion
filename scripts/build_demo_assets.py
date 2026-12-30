@@ -37,10 +37,11 @@ def main() -> None:
         "typical motion": t[order[len(order) // 2]],
         "fast motion": t[order[-len(order) // 50]],
     }
+    by_method = {fe["method"]: fe for fe in (models["frontend"], *plan["frontend_ablation"].values())}
     fes = {
-        "count image": models["frontend"],
-        "time surface": plan["frontend_ablation"]["fe_lk_time_surface"],
-        "voxel grid": plan["frontend_ablation"]["fe_lk_voxel"],
+        "count image": by_method["lk_count"],
+        "time surface": by_method["lk_time_surface"],
+        "voxel grid": by_method["lk_voxel"],
         "plane fit": plan["frontend_ablation"]["fe_plane_fit"],
     }
     out = {}

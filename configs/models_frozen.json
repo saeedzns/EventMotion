@@ -1,14 +1,14 @@
 {
  "frontend": {
-  "method": "lk_count",
-  "window": 0.05
+  "method": "lk_time_surface",
+  "window": 0.08
  },
  "refs": [
-  264.0,
-  8.268416376082758,
-  0.9239130434782609,
-  0.7916666666666666,
-  9.47030048218027
+  248.0,
+  6.1173023279591705,
+  0.9241212121212121,
+  0.75,
+  10.951144542919177
  ],
  "base": {
   "acc_noise": 0.1,
@@ -29,11 +29,11 @@
  },
  "models": {
   "IAE": {
-   "sigma_flow": 240.0,
-   "acc_noise": 0.1,
-   "plane_walk": 0.1,
+   "sigma_flow": 30.0,
+   "acc_noise": 0.05,
+   "plane_walk": 0.03,
    "gyr_noise": 0.003,
-   "acc_bias_walk": 0.01,
+   "acc_bias_walk": 0.001,
    "plane_tau": 1000000.0,
    "max_rejects": 25
   },
@@ -47,22 +47,22 @@
    "max_rejects": 10
   },
   "M2": {
-   "sigma_flow": 120.0,
-   "acc_noise": 0.1,
-   "plane_walk": 0.03,
-   "gyr_noise": 0.01,
-   "acc_bias_walk": 0.05,
-   "plane_tau": 1000000.0,
+   "sigma_flow": 240.0,
+   "acc_noise": 0.2,
+   "plane_walk": 0.1,
+   "gyr_noise": 0.003,
+   "acc_bias_walk": 0.01,
+   "plane_tau": 3.0,
    "max_rejects": 10
   },
   "M3": {
-   "sigma_flow": 120.0,
-   "acc_noise": 0.1,
-   "plane_walk": 0.03,
-   "gyr_noise": 0.01,
-   "acc_bias_walk": 0.05,
+   "sigma_flow": 60.0,
+   "acc_noise": 0.05,
+   "plane_walk": 0.1,
+   "gyr_noise": 0.03,
+   "acc_bias_walk": 0.001,
    "plane_tau": 1000000.0,
-   "max_rejects": 10
+   "max_rejects": 25
   },
   "M4": {
    "sigma_flow": 30.0,
@@ -75,5 +75,5 @@
    "beta": 0.5
   }
  },
- "source": "results/exploratory/tuning_selection_lk_count.json"
+ "source": "results/exploratory/tuning_selection_lk_time_surface.json"
 }

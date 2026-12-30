@@ -1,8 +1,9 @@
-"""POST-HOC diagnosis, designed after the confirmatory results were known. It is exploratory and tests no hypothesis.
+"""Exploratory diagnosis, designed after the results of freeze 1 were known. It tests no hypothesis.
 
 M3 and M4 were tuned separately, so they differ in two ways: noise settings and adaptation. This script separates
 them with a 2 x 2 design (settings of M3 or of M4, adaptation off or on) and checks which single setting explains the
-failure of M4 on synthetic data. It reuses the sequences, conditions and replicates of the frozen plan.
+behaviour of M4, by replacing one setting of M4 at a time
+with that of M3. It reuses the sequences, conditions and replicates of the frozen plan.
 
     python experiments/posthoc_factorial.py --out results/exploratory/posthoc_factorial.csv
 """
@@ -22,21 +23,16 @@ from run_benchmark import run_job
 from eventmotion.evaluation.benchmark import data_root
 from eventmotion.utilities.config import ROOT, load_config
 
-BETA = 0.5  # tuned value of M4
+SWAPPED = ("sigma_flow", "acc_noise", "gyr_noise", "acc_bias_walk", "plane_walk", "max_rejects")
 
 
 def variants(models: dict) -> list[tuple[str, str, dict]]:
     """Labelled runs; every one uses the gate."""
     s3, s4 = ({k: v for k, v in models["models"][m].items() if k != "beta"} for m in ("M3", "M4"))
-    cells = {
-        "settings_M3": s3,
-        "settings_M4": s4,
-        "settings_M4_acc_noise_0.1": {**s4, "acc_noise": 0.1},
-        "settings_M4_acc_noise_0.2": {**s4, "acc_noise": 0.2},
-        "settings_M4_sigma_120": {**s4, "sigma_flow": 120.0},
-        "settings_M4_bias_walk_0.05": {**s4, "acc_bias_walk": 0.05},
-    }
-    return [(f"{k}|beta={b}", "M4", {**c, "beta": b}) for k, c in cells.items() for b in (0.0, BETA)]
+    cells = {"settings_M3": s3, "settings_M4": s4}
+    cells |= {f"settings_M4_{k}_of_M3": {**s4, k: s3[k]} for k in SWAPPED if s3[k] != s4[k]}
+    beta = models["models"]["M4"]["beta"]
+    return [(f"{k}|beta={b}", "M4", {**c, "beta": b}) for k, c in cells.items() for b in (0.0, beta)]
 
 
 def main() -> None:

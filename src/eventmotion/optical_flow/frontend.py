@@ -153,12 +153,12 @@ def run_frontend(
                 else:
                     update_sae(sae, w.t, w.x, w.y, w.p)
                     img1 = to_image(time_surface(sae, b))
-                centre = 0.5 * (a + b)
+                # A count image shows edges at their mean position (window centre), a time surface at the latest (end).
+                now = 0.5 * (a + b) if cfg.method == "lk_count" else b
                 if cfg.method == "lk_count" and prev_img is not None:
-                    # A count image shows the edges at their mean position, i.e. at the window centre. The track
-                    # therefore covers the time between two window centres, which is what the measurement describes.
-                    out.t0[k], out.t1[k] = prev_t, centre
-                img0, dt, prev_img, prev_t = prev_img, centre - prev_t, img1, centre
+                    # The track covers the time between two window centres, which is what the measurement describes.
+                    out.t0[k], out.t1[k] = prev_t, now
+                img0, dt, prev_img, prev_t = prev_img, now - prev_t, img1, now
             f = lk_flow(img0, img1, dt) if img0 is not None and len(w) else np.empty((0, 4))
             px = np.repeat(f[:, :2], 2, 0)
             e = np.tile(np.eye(2), (len(f), 1))
