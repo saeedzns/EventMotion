@@ -1,0 +1,12 @@
+# Sequence roles. Development sequences may be inspected and used for tuning; test sequences are run
+# once with frozen settings. gt_half_window (s): half width of the local regression that differentiates poses.
+sequences:
+  indoor_flying4: {role: development, platform: hexacopter, calibration: calib/camchain-imucam-indoor_flying.yaml, gt_half_window: 0.05}
+  indoor_flying1: {role: development, platform: hexacopter, calibration: calib/camchain-imucam-indoor_flying.yaml, gt_half_window: 0.05}
+  outdoor_day2: {role: development, platform: car, calibration: calib/camchain-imucam-outdoor_day.yaml, gt_half_window: 0.15}
+  indoor_flying2: {role: test, platform: hexacopter, calibration: calib/camchain-imucam-indoor_flying.yaml, gt_half_window: 0.05}
+  indoor_flying3: {role: test, platform: hexacopter, calibration: calib/camchain-imucam-indoor_flying.yaml, gt_half_window: 0.05}
+  outdoor_day1: {role: test, platform: car, calibration: calib/camchain-imucam-outdoor_day.yaml, gt_half_window: 0.15}
+  outdoor_night1: {role: test, platform: car, calibration: calib/camchain-imucam-outdoor_night.yaml, gt_half_window: 0.15}
+  outdoor_night2: {role: test, platform: car, calibration: calib/camchain-imucam-outdoor_night.yaml, gt_half_window: 0.15}
+  outdoor_night3: {role: test, platform: car, calibration: calib/camchain-imucam-outdoor_night.yaml, gt_half_window: 0.15}
