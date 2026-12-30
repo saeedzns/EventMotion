@@ -1,0 +1,2753 @@
+{
+ "H1": {
+  "verdict": "not supported (inconclusive)",
+  "sequences": [
+   {
+    "stratum": "hexacopter",
+    "condition": "nominal",
+    "sequence": "indoor_flying2",
+    "a": "M4",
+    "b": "M3",
+    "log_ratio": -1.3941339368967454,
+    "change_percent": -75.19522316118878,
+    "log_ratio_blocks": -1.2946207489524957,
+    "ci95": [
+     -1.6783385706399103,
+     0.16249099951709023
+    ]
+   },
+   {
+    "stratum": "hexacopter",
+    "condition": "nominal",
+    "sequence": "indoor_flying3",
+    "a": "M4",
+    "b": "M3",
+    "log_ratio": -0.1144538738795895,
+    "change_percent": -10.814692480828725,
+    "log_ratio_blocks": -0.1142194265400222,
+    "ci95": [
+     -0.36119295407575175,
+     0.18077860470653712
+    ]
+   }
+  ]
+ },
+ "synthetic_tests": {
+  "H1s": {
+   "condition": "nominal",
+   "metric": "log_error",
+   "a": "M4",
+   "b": "M3",
+   "n": 12,
+   "mean_difference": 1.2235033603001613,
+   "ci95": [
+    0.7840808927888572,
+    1.7802983088780624
+   ],
+   "p": 0.00048828125,
+   "cohen_dz": 1.3115192534782958,
+   "wins_a": 0,
+   "p_holm": 0.0029296875
+  },
+  "H2": {
+   "condition": "burst",
+   "metric": "log_error",
+   "a": "M4",
+   "b": "M3",
+   "n": 12,
+   "mean_difference": 0.8583320474298749,
+   "ci95": [
+    0.501664831383552,
+    1.355181112447167
+   ],
+   "p": 0.00048828125,
+   "cohen_dz": 1.082401078532409,
+   "wins_a": 0,
+   "p_holm": 0.0029296875
+  },
+  "H3": {
+   "condition": "nominal",
+   "metric": "log_error",
+   "a": "M3",
+   "b": "M2",
+   "n": 12,
+   "mean_difference": 0.007636962978040877,
+   "ci95": [
+    0.0012969731967451342,
+    0.016035709036955927
+   ],
+   "p": 0.0625,
+   "cohen_dz": 0.5545556766600711,
+   "wins_a": 0,
+   "p_holm": 0.0625
+  },
+  "H4": {
+   "condition": "outage_1s_short",
+   "metric": "recovery_time_mean",
+   "a": "M4",
+   "b": "M3",
+   "n": 12,
+   "mean_difference": 2.569444444444443,
+   "ci95": [
+    1.9041666666666668,
+    3.169479166666665
+   ],
+   "p": 0.00048828125,
+   "cohen_dz": 2.206567440377046,
+   "wins_a": 0,
+   "p_holm": 0.0029296875
+  },
+  "H5": {
+   "condition": "nominal",
+   "metric": "calibration_error",
+   "a": "M4",
+   "b": "M3",
+   "n": 12,
+   "mean_difference": 0.2999127094972067,
+   "ci95": [
+    0.22890575966445967,
+    0.3677769964738947
+   ],
+   "p": 0.00048828125,
+   "cohen_dz": 2.3717351608631194,
+   "wins_a": 0,
+   "p_holm": 0.0029296875
+  },
+  "H7": {
+   "condition": "nominal",
+   "metric": "log_error",
+   "a": "M3",
+   "b": "M0",
+   "n": 12,
+   "mean_difference": -3.3508539225400895,
+   "ci95": [
+    -3.519221505943623,
+    -3.177130552142316
+   ],
+   "p": 0.00048828125,
+   "cohen_dz": -10.65915920373159,
+   "wins_a": 12,
+   "p_holm": 0.0029296875
+  }
+ },
+ "H6": [
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "gamma",
+   "target": "median_error",
+   "spearman": 0.25154893852592874,
+   "ci95": [
+    0.10754595350133317,
+    0.4221575671144248
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "gamma",
+   "target": "relative_error",
+   "spearman": 0.2397803427598309,
+   "ci95": [
+    0.06480578628376557,
+    0.42499861642475995
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "density",
+   "target": "median_error",
+   "spearman": -0.20013683661443893,
+   "ci95": [
+    -0.3454398819634667,
+    -0.06209924131914144
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "density",
+   "target": "relative_error",
+   "spearman": -0.2015023570849381,
+   "ci95": [
+    -0.4306754839263737,
+    0.016007959910848454
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "residual",
+   "target": "median_error",
+   "spearman": 0.2329253665897162,
+   "ci95": [
+    0.12145295099488551,
+    0.3667883608536313
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "residual",
+   "target": "relative_error",
+   "spearman": 0.21490088858509915,
+   "ci95": [
+    0.05671262665269858,
+    0.40502128817923827
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "inliers",
+   "target": "median_error",
+   "spearman": 0.06232296811326699,
+   "ci95": [
+    -0.07977830064936374,
+    0.20058952472566205
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "inliers",
+   "target": "relative_error",
+   "spearman": -0.0911549259320537,
+   "ci95": [
+    -0.17759873587961417,
+    0.0005387276748728813
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "coverage",
+   "target": "median_error",
+   "spearman": -0.07450508820372882,
+   "ci95": [
+    -0.24330375766009688,
+    0.08896952820252395
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "coverage",
+   "target": "relative_error",
+   "spearman": -0.1119427616967448,
+   "ci95": [
+    -0.2593282251115962,
+    0.06490835058030855
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "temporal",
+   "target": "median_error",
+   "spearman": 0.1517965153019771,
+   "ci95": [
+    0.006272102887743151,
+    0.34163819625363884
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying2",
+   "indicator": "temporal",
+   "target": "relative_error",
+   "spearman": 0.07692451540515097,
+   "ci95": [
+    -0.010080988919178762,
+    0.20930049569864562
+   ],
+   "n": 265
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "gamma",
+   "target": "median_error",
+   "spearman": 0.45672300898431556,
+   "ci95": [
+    0.3194835809349325,
+    0.5599334341257526
+   ],
+   "n": 199
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "gamma",
+   "target": "relative_error",
+   "spearman": 0.48417694533272426,
+   "ci95": [
+    0.28174064845181657,
+    0.6366924633002082
+   ],
+   "n": 199
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "density",
+   "target": "median_error",
+   "spearman": -0.4486623779737314,
+   "ci95": [
+    -0.5247140871248469,
+    -0.30448767482623634
+   ],
+   "n": 199
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "density",
+   "target": "relative_error",
+   "spearman": -0.6967237660174608,
+   "ci95": [
+    -0.8102001124491073,
+    -0.48425774475419664
+   ],
+   "n": 199
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "residual",
+   "target": "median_error",
+   "spearman": 0.3825460636515913,
+   "ci95": [
+    0.24435294180154668,
+    0.5166761366007947
+   ],
+   "n": 199
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "residual",
+   "target": "relative_error",
+   "spearman": 0.5179503578498553,
+   "ci95": [
+    0.305150174047161,
+    0.6736414275017828
+   ],
+   "n": 199
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "inliers",
+   "target": "median_error",
+   "spearman": -0.10773403264681751,
+   "ci95": [
+    -0.21904179413286068,
+    0.06695416365910967
+   ],
+   "n": 199
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "inliers",
+   "target": "relative_error",
+   "spearman": -0.35363615888244265,
+   "ci95": [
+    -0.44677976562453237,
+    -0.18218873694899762
+   ],
+   "n": 199
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "coverage",
+   "target": "median_error",
+   "spearman": 0.035886470676467865,
+   "ci95": [
+    -0.22527671163129845,
+    0.270504941498495
+   ],
+   "n": 199
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "coverage",
+   "target": "relative_error",
+   "spearman": 0.17610865968537745,
+   "ci95": [
+    -0.11901492409002182,
+    0.3565369652752408
+   ],
+   "n": 199
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "temporal",
+   "target": "median_error",
+   "spearman": 0.22739759403075988,
+   "ci95": [
+    0.06947369404024184,
+    0.37284860404354714
+   ],
+   "n": 199
+  },
+  {
+   "sequence": "indoor_flying3",
+   "indicator": "temporal",
+   "target": "relative_error",
+   "spearman": 0.05641388761991777,
+   "ci95": [
+    -0.15904795058931664,
+    0.21756343096730002
+   ],
+   "n": 199
+  }
+ ],
+ "comparisons": [
+  {
+   "stratum": "hexacopter",
+   "condition": "burst",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.3949054543549492,
+   "change_percent": -32.62562642261967,
+   "log_ratio_blocks": -0.3750416025073584,
+   "ci95": [
+    -0.6323132026267296,
+    -0.16649734891086523
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "burst",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.323625454023567,
+   "change_percent": -73.38314313070933,
+   "log_ratio_blocks": -2.295798527309039,
+   "ci95": [
+    -2.5200755189485102,
+    -1.9772631106772522
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "burst",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.022146430793040406,
+   "change_percent": -2.190299895500203,
+   "log_ratio_blocks": -0.04802995792494535,
+   "ci95": [
+    -0.06836979864035413,
+    -0.023453166313667635
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "burst",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 1.0098383237913904,
+   "change_percent": 174.5157152536422,
+   "log_ratio_blocks": 1.97692254421879,
+   "ci95": [
+    1.578854711409781,
+    2.2183587737275823
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "burst",
+   "sequence": "indoor_flying2",
+   "a": "IAE",
+   "b": "M3",
+   "log_ratio": 0.07397311107803187,
+   "change_percent": 7.677785171132201,
+   "log_ratio_blocks": 0.09300857302136682,
+   "ci95": [
+    -0.2364421117504816,
+    0.37761123972496535
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "burst",
+   "sequence": "indoor_flying3",
+   "a": "IAE",
+   "b": "M3",
+   "log_ratio": 0.733175662636576,
+   "change_percent": 108.16808381335773,
+   "log_ratio_blocks": -0.24711273274799428,
+   "ci95": [
+    -1.3024699591179862,
+    0.30656452713243093
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.05",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.1130851022616044,
+   "change_percent": -10.69253457909307,
+   "log_ratio_blocks": -1.2494199452462953,
+   "ci95": [
+    -1.5274030216608847,
+    -1.1457902742882837
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.05",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.5119875701116833,
+   "change_percent": 66.86043694448078,
+   "log_ratio_blocks": 1.4695243956950526,
+   "ci95": [
+    1.2665501038531337,
+    1.6120165467326972
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.05",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 1.5506691266473402,
+   "change_percent": 371.4623807807731,
+   "log_ratio_blocks": 4.132269200474803,
+   "ci95": [
+    3.8563278821428857,
+    4.286828904669904
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.05",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.8217564954628963,
+   "change_percent": -56.034128266781,
+   "log_ratio_blocks": -2.151123232815031,
+   "ci95": [
+    -2.232656891399946,
+    -2.0620328804011048
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.1",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.7071757508324654,
+   "change_percent": -50.696531420512834,
+   "log_ratio_blocks": -0.7932268342917793,
+   "ci95": [
+    -1.0530817357793762,
+    -0.6022562497410686
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.1",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.6911961017420184,
+   "change_percent": -49.90235082946637,
+   "log_ratio_blocks": -0.8493014412600747,
+   "ci95": [
+    -0.9836056449544,
+    -0.6959699613678725
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.1",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.04094415774769043,
+   "change_percent": 4.179392780173563,
+   "log_ratio_blocks": -0.01204046221630877,
+   "ci95": [
+    -0.0242706134151409,
+    -0.0034637826665561123
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.1",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.007660645906736763,
+   "change_percent": -0.7631377943736473,
+   "log_ratio_blocks": -0.00535089617741502,
+   "ci95": [
+    -0.06263273618562251,
+    0.023925847459087983
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.25",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.038124945496051,
+   "change_percent": -3.740733824043052,
+   "log_ratio_blocks": -0.1918013442821709,
+   "ci95": [
+    -0.3098953159394376,
+    -0.04835246257666657
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.25",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 1.126958165336039,
+   "change_percent": 208.62543320449709,
+   "log_ratio_blocks": 2.2222868319938964,
+   "ci95": [
+    2.1276697720479016,
+    2.3052574230677143
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.25",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.022129427714195904,
+   "change_percent": -2.1886368153188673,
+   "log_ratio_blocks": -0.043221739635563104,
+   "ci95": [
+    -0.286551475291984,
+    -0.013461532607860848
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.25",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -1.1535459694480095,
+   "change_percent": -68.44840266027292,
+   "log_ratio_blocks": -2.5292254316668847,
+   "ci95": [
+    -2.597649930818956,
+    -2.435509628984395
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.5",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.8820330268937508,
+   "change_percent": -58.6059496523514,
+   "log_ratio_blocks": -0.707094224351389,
+   "ci95": [
+    -0.83607730584815,
+    0.10643930668400015
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.5",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.1165995934811348,
+   "change_percent": -11.005853980509904,
+   "log_ratio_blocks": -0.1158558517463512,
+   "ci95": [
+    -0.2542082117461878,
+    0.0773185002081809
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.5",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.02046054088449542,
+   "change_percent": 2.0671292662149954,
+   "log_ratio_blocks": -0.0003160956016868359,
+   "ci95": [
+    -0.0015754851791336597,
+    0.001095297407939999
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "density_0.5",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0007155728154697449,
+   "change_percent": 0.07158288987751948,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "fe_lk_time_surface",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.5634620358555784,
+   "change_percent": -79.05901695511466,
+   "log_ratio_blocks": -0.9876877997519996,
+   "ci95": [
+    -1.1836098544531075,
+    0.14475682830301456
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "fe_lk_time_surface",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.1567162743756676,
+   "change_percent": 16.96637032528978,
+   "log_ratio_blocks": 0.1557409091227568,
+   "ci95": [
+    -0.11476305705231098,
+    0.30353710789915467
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "fe_lk_voxel",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.031468662543993,
+   "change_percent": -64.3516977343615,
+   "log_ratio_blocks": -0.8604879568072468,
+   "ci95": [
+    -1.1170849313788647,
+    0.39993744065374764
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "fe_lk_voxel",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.09556423754114074,
+   "change_percent": -9.114002315171088,
+   "log_ratio_blocks": -0.09496094974954135,
+   "ci95": [
+    -0.2893923000312195,
+    0.1287180403533031
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "fe_plane_fit",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.2590456672329942,
+   "change_percent": -71.60751439580496,
+   "log_ratio_blocks": -0.3591303580780416,
+   "ci95": [
+    -0.5432864762323599,
+    0.17324246305214783
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "fe_plane_fit",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.0780073126428206,
+   "change_percent": -7.50423373662027,
+   "log_ratio_blocks": -0.0867363395574348,
+   "ci95": [
+    -0.21885734868839699,
+    0.2464632110384815
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_bias",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.7533947418694175,
+   "change_percent": -52.923429101025356,
+   "log_ratio_blocks": -0.6498927444255228,
+   "ci95": [
+    -1.544260282908545,
+    0.3988057055545203
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_bias",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.9430667748023065,
+   "change_percent": 156.78443556036825,
+   "log_ratio_blocks": 2.084400625521066,
+   "ci95": [
+    1.832999779595795,
+    2.4058120209942278
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_bias",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -1.9744583100774484,
+   "change_percent": -86.1163501790661,
+   "log_ratio_blocks": -4.951470344278661,
+   "ci95": [
+    -6.54514419525311,
+    -4.2764859833364275
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_bias",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -1.011894236418166,
+   "change_percent": -63.64702842633421,
+   "log_ratio_blocks": -1.889543418951052,
+   "ci95": [
+    -2.0538887350526354,
+    -1.6827325657241416
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_bias",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": -1.9744583100774484,
+   "change_percent": -86.1163501790661,
+   "log_ratio_blocks": -3.8792112276144444,
+   "ci95": [
+    -5.393379568494752,
+    -3.4031481924406215
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_bias",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": -3.2297209896910903,
+   "change_percent": -96.043146272179,
+   "log_ratio_blocks": -5.038427548479607,
+   "ci95": [
+    -5.364383813175332,
+    -4.781069733266864
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_noise",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.7363825115421521,
+   "ci95": [
+    -0.9110143863230916,
+    -0.6765400198940875
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_noise",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -1.5174002741664958,
+   "ci95": [
+    -1.914747426257811,
+    -1.312338678390281
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_noise",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 0.18803331272805437,
+   "ci95": [
+    0.10732637910597566,
+    0.356474881757822
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_noise",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 0.28282748231269,
+   "ci95": [
+    0.049509198125897914,
+    0.5339075656110085
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_noise",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 1.5214940010502147,
+   "ci95": [
+    1.4048542664265302,
+    1.5840741207545574
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_acc_noise",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 1.8777185580622586,
+   "ci95": [
+    1.8029329028116134,
+    1.9398471582870362
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_drop",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.2696555146972017,
+   "change_percent": -71.90716191902813,
+   "log_ratio_blocks": -1.1713817693591067,
+   "ci95": [
+    -1.674589761775093,
+    0.298475989100424
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_drop",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.04843937500139395,
+   "change_percent": -4.728490409356844,
+   "log_ratio_blocks": -0.0446665413709268,
+   "ci95": [
+    -0.2559757713129868,
+    0.21628193684117145
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_drop",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0018816449600029261,
+   "change_percent": 0.18834163647580837,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_drop",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.014455045961159652,
+   "change_percent": 1.4560025355452755,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_drop",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": -2.0150983490954038,
+   "change_percent": -86.66927079303679,
+   "log_ratio_blocks": -3.4561566645186925,
+   "ci95": [
+    -5.019343021071892,
+    -2.9891769195227105
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_drop",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": -3.2464949874793456,
+   "change_percent": -96.10896496330813,
+   "log_ratio_blocks": -4.734295045011545,
+   "ci95": [
+    -5.040748181440174,
+    -4.490634022915679
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_bias",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.2207327760484408,
+   "change_percent": -70.49860914269381,
+   "log_ratio_blocks": -1.117254659328707,
+   "ci95": [
+    -1.6187816892288764,
+    0.2555926528797727
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_bias",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.17039077842946793,
+   "change_percent": -15.666480500694234,
+   "log_ratio_blocks": -0.17019917165268264,
+   "ci95": [
+    -0.4137360110977026,
+    0.13700919187939853
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_bias",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.6512414433042457,
+   "change_percent": -47.86019113558319,
+   "log_ratio_blocks": -1.6797544693855997,
+   "ci95": [
+    -2.2170252396312797,
+    -1.4578659013944517
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_bias",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.009754944943585642,
+   "change_percent": -0.9707519803314413,
+   "log_ratio_blocks": -0.009880113524836988,
+   "ci95": [
+    -0.0222585559895644,
+    0.007375708616518093
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_bias",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": -1.9882112861976948,
+   "change_percent": -86.30598467515208,
+   "log_ratio_blocks": -6.201540124412741,
+   "ci95": [
+    -7.73111412778855,
+    -5.762575215986552
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_bias",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": -3.2536411833837393,
+   "change_percent": -96.13667194428237,
+   "log_ratio_blocks": -7.447407884432355,
+   "ci95": [
+    -7.761457646951997,
+    -7.155707371425857
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_noise",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 1.1115145817617007,
+   "change_percent": 203.8957660421331,
+   "log_ratio_blocks": 2.6001058696282136,
+   "ci95": [
+    2.149835708394647,
+    2.946262919362688
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_noise",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.15903578963787773,
+   "change_percent": -14.70341689153728,
+   "log_ratio_blocks": -0.17469752955745296,
+   "ci95": [
+    -0.25043572365905037,
+    -0.10618786969583907
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_noise",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.03188779838566913,
+   "change_percent": 3.240166167324099,
+   "log_ratio_blocks": -0.002617355021768809,
+   "ci95": [
+    -0.004146948470480497,
+    -0.0009298961330668641
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_noise",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0005220314420172345,
+   "change_percent": 0.052216772414404033,
+   "log_ratio_blocks": -0.16758723940717427,
+   "ci95": [
+    -0.22859465298714338,
+    -0.1320913704226912
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_noise",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": -2.66000603311074,
+   "change_percent": -93.00522002594394,
+   "log_ratio_blocks": -6.138101601548228,
+   "ci95": [
+    -6.359513627322969,
+    -5.813438156053991
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "imu_gyr_noise",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": -1.6617419987917894,
+   "change_percent": -81.01919534454825,
+   "log_ratio_blocks": -3.913621349061065,
+   "ci95": [
+    -4.077286810446699,
+    -3.6814472398912677
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "jitter_5ms",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.3654446819218908,
+   "change_percent": -74.47328619357324,
+   "log_ratio_blocks": -1.250117848171693,
+   "ci95": [
+    -1.598885478014421,
+    0.13405170364140573
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "jitter_5ms",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.1778374491631003,
+   "change_percent": -16.292151976208736,
+   "log_ratio_blocks": -0.17760512306390627,
+   "ci95": [
+    -0.3955994981036126,
+    0.11886277757719367
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "jitter_5ms",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.004418395748478521,
+   "change_percent": 0.44281712510172433,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "jitter_5ms",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.0013851666916520067,
+   "change_percent": -0.13842077910669603,
+   "log_ratio_blocks": -0.0015593889155050098,
+   "ci95": [
+    -0.008458258979201761,
+    0.0026237168265705775
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "noise_1hz",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.2453322568426388,
+   "change_percent": -71.21547463144299,
+   "log_ratio_blocks": -1.140707283050208,
+   "ci95": [
+    -1.440062001000113,
+    0.151134204923152
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "noise_1hz",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.12054915702220592,
+   "change_percent": -11.356648815745963,
+   "log_ratio_blocks": -0.12037508939104373,
+   "ci95": [
+    -0.3137262438634571,
+    0.14161794792518795
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "noise_1hz",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0007162053470470275,
+   "change_percent": 0.07164618833370717,
+   "log_ratio_blocks": -0.0010802475995412729,
+   "ci95": [
+    -0.013496343058958341,
+    0.0007915245610047984
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "noise_1hz",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.000697191207903014,
+   "change_percent": -0.06969482265842819,
+   "log_ratio_blocks": -0.0008117343538100432,
+   "ci95": [
+    -0.0033543471355510493,
+    0.0029799661744564893
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "noise_5hz",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.9335646196481131,
+   "change_percent": -60.685021981148004,
+   "log_ratio_blocks": -0.8002302458099829,
+   "ci95": [
+    -0.9180504307988238,
+    0.10829687172028572
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "noise_5hz",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.092003382642043,
+   "change_percent": -8.789793577491778,
+   "log_ratio_blocks": -0.09114559675997597,
+   "ci95": [
+    -0.27300261227373984,
+    0.11947373696706685
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "noise_5hz",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0056620083847322145,
+   "change_percent": 0.5678067849508084,
+   "log_ratio_blocks": 0.0010099797570147521,
+   "ci95": [
+    -0.0005985658735880048,
+    0.055837493556457195
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "noise_5hz",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0036649625428881727,
+   "change_percent": 0.3671686730230661,
+   "log_ratio_blocks": 0.002915274794848842,
+   "ci95": [
+    -0.0032826372662874232,
+    0.01647577097996944
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "nominal",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.3941339368967454,
+   "change_percent": -75.19522316118878,
+   "log_ratio_blocks": -1.2946207489524957,
+   "ci95": [
+    -1.6783385706399103,
+    0.16249099951709023
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "nominal",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.1144538738795895,
+   "change_percent": -10.814692480828725,
+   "log_ratio_blocks": -0.1142194265400222,
+   "ci95": [
+    -0.36119295407575175,
+    0.18077860470653712
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "nominal",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0015072771470736046,
+   "change_percent": 0.15084136602143694,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "nominal",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.001587996116576118,
+   "change_percent": -0.15867359178948215,
+   "log_ratio_blocks": -0.0017075514127324407,
+   "ci95": [
+    -0.008496346718641629,
+    0.001995355272914088
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "nominal",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": -2.0158115577119,
+   "change_percent": -86.67877499432937,
+   "log_ratio_blocks": -3.4327577332921204,
+   "ci95": [
+    -5.059808488742517,
+    -2.9130937787365694
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "nominal",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": -3.322839330939005,
+   "change_percent": -96.39496725090586,
+   "log_ratio_blocks": -4.5299464779929535,
+   "ci95": [
+    -4.806575270934399,
+    -4.315690368270473
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "nominal",
+   "sequence": "indoor_flying2",
+   "a": "IAE",
+   "b": "M3",
+   "log_ratio": -0.9243478800293374,
+   "change_percent": -60.32099105347364,
+   "log_ratio_blocks": -0.8445847018192728,
+   "ci95": [
+    -0.9200186572393758,
+    0.016707319549317975
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "nominal",
+   "sequence": "indoor_flying3",
+   "a": "IAE",
+   "b": "M3",
+   "log_ratio": -0.2674674391784495,
+   "change_percent": -23.468475048959714,
+   "log_ratio_blocks": -0.26728244202635126,
+   "ci95": [
+    -0.5148802078530657,
+    0.012327107258388082
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "nominal",
+   "sequence": "indoor_flying2",
+   "a": "M5",
+   "b": "M4",
+   "log_ratio": 0.1817213868014541,
+   "change_percent": 19.928001208818102,
+   "log_ratio_blocks": 0.15227345230918116,
+   "ci95": [
+    -0.10245608707033092,
+    0.2931311119482599
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "nominal",
+   "sequence": "indoor_flying3",
+   "a": "M5",
+   "b": "M4",
+   "log_ratio": -0.12458317014229014,
+   "change_percent": -11.713516968076544,
+   "log_ratio_blocks": -0.12487478785991395,
+   "ci95": [
+    -0.18772820646427055,
+    -0.03505744067506732
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+10ms",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.3766874619407168,
+   "change_percent": -74.7586701608792,
+   "log_ratio_blocks": -1.2593678439041154,
+   "ci95": [
+    -1.8653106899079137,
+    0.3695757142767272
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+10ms",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.02125647366561889,
+   "change_percent": 2.1484001790745166,
+   "log_ratio_blocks": 0.02182604173304893,
+   "ci95": [
+    -0.281952616769942,
+    0.35757246615526717
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+10ms",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0027160556126327173,
+   "change_percent": 0.2719747433318265,
+   "log_ratio_blocks": 0.00037156920801374206,
+   "ci95": [
+    -0.0007016768461837099,
+    0.0019974018940863594
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+10ms",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.0007364186805374207,
+   "change_percent": -0.07361475908501669,
+   "log_ratio_blocks": -0.001157918339202524,
+   "ci95": [
+    -0.007704310929305685,
+    0.003534898333405075
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+20ms",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.2128703977631856,
+   "change_percent": -70.2657438097489,
+   "log_ratio_blocks": -1.086749909655705,
+   "ci95": [
+    -1.737872970818384,
+    0.45736988329338923
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+20ms",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.3283360088486381,
+   "change_percent": 38.865549444107984,
+   "log_ratio_blocks": 0.3303688235983163,
+   "ci95": [
+    0.06558567916561216,
+    0.5926398343137808
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+20ms",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.004890777115406975,
+   "change_percent": 0.49027564873205254,
+   "log_ratio_blocks": 0.0023174023392173236,
+   "ci95": [
+    -0.00390109638698468,
+    0.009915822254752784
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+20ms",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0014088204270319427,
+   "change_percent": 0.1409813280725869,
+   "log_ratio_blocks": -0.00026358574354543073,
+   "ci95": [
+    -0.006470299272996509,
+    0.005147034361821694
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+50ms",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.8893885062925627,
+   "change_percent": -58.90930570461369,
+   "log_ratio_blocks": -0.7331653001546079,
+   "ci95": [
+    -1.2121426452899025,
+    0.01502083566257966
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+50ms",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.41371280806513233,
+   "change_percent": 51.24227089026026,
+   "log_ratio_blocks": 0.4148770985759098,
+   "ci95": [
+    0.2995438962790545,
+    0.5048020983076985
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+50ms",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0021558710434150807,
+   "change_percent": 0.21581966042958367,
+   "log_ratio_blocks": 0.0017737012613166922,
+   "ci95": [
+    -0.09578852498343131,
+    0.015982439990051264
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+50ms",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.003421912907332736,
+   "change_percent": -0.3416064835792265,
+   "log_ratio_blocks": -0.0043097023916563145,
+   "ci95": [
+    -0.033382442929262235,
+    0.03495368882823668
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+5ms",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.3560445740973517,
+   "change_percent": -74.23220099317616,
+   "log_ratio_blocks": -1.246218777798668,
+   "ci95": [
+    -1.7552731051582786,
+    0.3204436470768664
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+5ms",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.11392489017149376,
+   "change_percent": -10.76750242586485,
+   "log_ratio_blocks": -0.11362196203341107,
+   "ci95": [
+    -0.39655997254496134,
+    0.22145954395172743
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+5ms",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.00177032962192758,
+   "change_percent": 0.17718975805440795,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_+5ms",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.0011576172561014175,
+   "change_percent": -0.11569474757202602,
+   "log_ratio_blocks": -0.001377613903487386,
+   "ci95": [
+    -0.008170268736182065,
+    0.003212819059428693
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-10ms",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.3117920538505663,
+   "change_percent": -73.06630426872536,
+   "log_ratio_blocks": -1.2190980494515633,
+   "ci95": [
+    -1.5006071522930757,
+    0.015295581738091917
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-10ms",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.14639229288154076,
+   "change_percent": -13.618123324532416,
+   "log_ratio_blocks": -0.1462579511505575,
+   "ci95": [
+    -0.3464322492098147,
+    0.09757331193187255
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-10ms",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0022361048753866686,
+   "change_percent": 0.22386068224180544,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-10ms",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-20ms",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.2424509299979611,
+   "change_percent": -71.13241740574229,
+   "log_ratio_blocks": -1.146163557930351,
+   "ci95": [
+    -1.477180106663003,
+    0.09645673460236939
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-20ms",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.08296887420272547,
+   "change_percent": -7.962020567081584,
+   "log_ratio_blocks": -0.08287613522360807,
+   "ci95": [
+    -0.2309183813807882,
+    0.10256863097546795
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-20ms",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.002678430580444535,
+   "change_percent": 0.2682020780283123,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-20ms",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.00020099001228623958,
+   "change_percent": 0.020101021213214665,
+   "log_ratio_blocks": 0.00018304840308251517,
+   "ci95": [
+    0.0,
+    0.00041901293579
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-50ms",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.2214882875179072,
+   "change_percent": -70.52088936431045,
+   "log_ratio_blocks": -1.1063364427088995,
+   "ci95": [
+    -1.646924401389604,
+    0.42904881376360876
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-50ms",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.0787798010096521,
+   "change_percent": -7.57565804926279,
+   "log_ratio_blocks": -0.07765818702104942,
+   "ci95": [
+    -0.33234378098764256,
+    0.2589074501456583
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-50ms",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.003346455037021967,
+   "change_percent": 0.3352060668933676,
+   "log_ratio_blocks": -0.000528056800337938,
+   "ci95": [
+    -0.012176842438692362,
+    -0.0001711861927438906
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-50ms",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.022652539549630424,
+   "change_percent": 2.2911056656237383,
+   "log_ratio_blocks": 0.02188372473152519,
+   "ci95": [
+    -0.0038684506733131304,
+    0.0655989457916078
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-5ms",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.2533894876466212,
+   "change_percent": -71.44646636940317,
+   "log_ratio_blocks": -1.1550936821483255,
+   "ci95": [
+    -1.5400750662676983,
+    0.22994164618440058
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-5ms",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.18342505460468317,
+   "change_percent": -16.758574098409497,
+   "log_ratio_blocks": -0.1833636463557727,
+   "ci95": [
+    -0.38909452205201556,
+    0.09571480089608227
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-5ms",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0021417877377031824,
+   "change_percent": 0.21440830034247238,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "offset_-5ms",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_0.5s",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.4551080502131792,
+   "change_percent": -76.66248536955165,
+   "log_ratio_blocks": -1.3626332716085638,
+   "ci95": [
+    -1.7634254710044008,
+    0.15232411370548662
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_0.5s",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.10868419255543071,
+   "change_percent": -10.298634363803005,
+   "log_ratio_blocks": -0.10854834255961655,
+   "ci95": [
+    -0.3528283164727531,
+    0.17264170839332776
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_0.5s",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.001410840197678731,
+   "change_percent": 0.14118359009147596,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_0.5s",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.0016617728925159003,
+   "change_percent": -0.16603929124531236,
+   "log_ratio_blocks": -0.0017045942559472378,
+   "ci95": [
+    -0.008406824501967846,
+    0.002166684476087045
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_1s",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.475232076322362,
+   "change_percent": -77.12743609199167,
+   "log_ratio_blocks": -1.3730565115278166,
+   "ci95": [
+    -1.7968415986322706,
+    0.1546501278793789
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_1s",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.09046480379980126,
+   "change_percent": -8.64935147077146,
+   "log_ratio_blocks": -0.09035168616807965,
+   "ci95": [
+    -0.33344647859060883,
+    0.17398744842887767
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_1s",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0024080070657787056,
+   "change_percent": 0.24109086433321547,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_1s",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.0017925525710140722,
+   "change_percent": -0.17909469082091345,
+   "log_ratio_blocks": -0.0018354470183473963,
+   "ci95": [
+    -0.008644867162305392,
+    0.0020116784448666923
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_2s",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.4133024546610854,
+   "change_percent": -33.85378097526651,
+   "log_ratio_blocks": -0.4185724528031119,
+   "ci95": [
+    -0.7105815311166033,
+    0.056929923657869856
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_2s",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.08250594114798537,
+   "change_percent": -7.919403280396342,
+   "log_ratio_blocks": -0.08248842972885771,
+   "ci95": [
+    -0.29615103782969815,
+    0.15643858878835631
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_2s",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -1.1513789329955233,
+   "change_percent": -68.37995506126859,
+   "log_ratio_blocks": -0.9902549932181168,
+   "ci95": [
+    -1.2503295419208575,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "outage_2s",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.0023337794844036086,
+   "change_percent": -0.23310583383259198,
+   "log_ratio_blocks": -0.002374281263713645,
+   "ci95": [
+    -0.009611990387003203,
+    0.0020181869944113353
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "rate_half",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.359104888875692,
+   "change_percent": -74.31093802777562,
+   "log_ratio_blocks": -1.163074407413028,
+   "ci95": [
+    -1.5406556771470417,
+    0.18318199209360128
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "rate_half",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.010905532877896196,
+   "change_percent": -1.0846283133163936,
+   "log_ratio_blocks": -0.010528648842065093,
+   "ci95": [
+    -0.24865453975473958,
+    0.25192890135170487
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "rate_half",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.008794499635728065,
+   "change_percent": 0.8833284863163149,
+   "log_ratio_blocks": -0.0011837193323671951,
+   "ci95": [
+    -0.017167426074909016,
+    -0.0007095918234862826
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "rate_half",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.001553335022385971,
+   "change_percent": -0.15521292219582428,
+   "log_ratio_blocks": -0.0015583654664861576,
+   "ci95": [
+    -0.014784153012177077,
+    0.00790159562116087
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "rate_quarter",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.1369499015109894,
+   "change_percent": -67.92040095005483,
+   "log_ratio_blocks": -1.0333587777388336,
+   "ci95": [
+    -1.4375853998946866,
+    0.18722489556266947
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "rate_quarter",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.021182836685067263,
+   "change_percent": -2.0960056213695344,
+   "log_ratio_blocks": -0.022012359027056737,
+   "ci95": [
+    -0.18444752828854533,
+    0.14750744721209955
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "rate_quarter",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.0014989371259053197,
+   "change_percent": -0.14978142807464678,
+   "log_ratio_blocks": -0.007115474571903594,
+   "ci95": [
+    -0.04104360094999816,
+    -0.00390784853857209
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "rate_quarter",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.0023462210790965443,
+   "change_percent": -0.23434708537198867,
+   "log_ratio_blocks": -0.002355676509764123,
+   "ci95": [
+    -0.027603151453211835,
+    0.017882607306305972
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_30ms",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.5169996540999634,
+   "change_percent": -40.369300610350365,
+   "log_ratio_blocks": -0.4468239157946427,
+   "ci95": [
+    -0.6158376321447285,
+    0.7190319824279253
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_30ms",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.1351002264173502,
+   "change_percent": -12.637165333933808,
+   "log_ratio_blocks": -0.39864038036726623,
+   "ci95": [
+    -0.5461452999325858,
+    -0.21447749622631815
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_30ms",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.006890574754049694,
+   "change_percent": 0.6914369385769614,
+   "log_ratio_blocks": 0.0013691988973420406,
+   "ci95": [
+    2.2137988358857506e-05,
+    0.04497325752418642
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_30ms",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0006363336666271591,
+   "change_percent": 0.06365361698457139,
+   "log_ratio_blocks": -0.35137712969406176,
+   "ci95": [
+    -0.3802281317083907,
+    -0.32091961993466744
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_80ms",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.7987706606676062,
+   "change_percent": -83.44977783962673,
+   "log_ratio_blocks": -1.105711582584286,
+   "ci95": [
+    -1.4596465296716437,
+    0.25358540478667835
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_80ms",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.05106688998607778,
+   "change_percent": -4.978489146876064,
+   "log_ratio_blocks": -0.048520363435152265,
+   "ci95": [
+    -0.3194055349669434,
+    0.2402316489341768
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_80ms",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": -0.10562979274990503,
+   "change_percent": -10.024231675623096,
+   "log_ratio_blocks": 0.00044539958806973806,
+   "ci95": [
+    -0.0025603654255774897,
+    0.02852975152977417
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_80ms",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.00044709848443957867,
+   "change_percent": 0.04471984478642277,
+   "log_ratio_blocks": 0.00012785210553124368,
+   "ci95": [
+    -0.004559771965385469,
+    0.004360311308791738
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_adaptive_15k",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.5562363268288828,
+   "change_percent": -78.90715551233467,
+   "log_ratio_blocks": -1.3721425029959704,
+   "ci95": [
+    -1.785471915445807,
+    0.20152455386219323
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_adaptive_15k",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.19684677437974185,
+   "change_percent": -17.868352960271615,
+   "log_ratio_blocks": -0.15929255353035787,
+   "ci95": [
+    -0.37528422876990963,
+    0.10852478441569784
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_adaptive_15k",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.008616886547339164,
+   "change_percent": 0.8654118779360731,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_adaptive_15k",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_count_15k",
+   "sequence": "indoor_flying2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -1.0864514390014675,
+   "change_percent": -66.25883021834866,
+   "log_ratio_blocks": -1.0309071585732112,
+   "ci95": [
+    -1.8401955824672205,
+    0.6873549836011025
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_count_15k",
+   "sequence": "indoor_flying3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": -0.0731353966904279,
+   "change_percent": -7.05250263295526,
+   "log_ratio_blocks": -0.007380347912096896,
+   "ci95": [
+    -0.2732003917663193,
+    0.26348275740269844
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_count_15k",
+   "sequence": "indoor_flying2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.007484288306014331,
+   "change_percent": 0.751236559420243,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "stratum": "hexacopter",
+   "condition": "window_count_15k",
+   "sequence": "indoor_flying3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 1.6877870205878054e-05,
+   "change_percent": 0.0016878012637944195,
+   "log_ratio_blocks": 1.0194836584822534e-05,
+   "ci95": [
+    0.0,
+    3.169137001197706e-05
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_day1",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.22174759026900717,
+   "ci95": [
+    -0.27687546605859675,
+    -0.18299828195995996
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night1",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.3150878688917049,
+   "ci95": [
+    -0.33754345205495,
+    -0.2688198074996733
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night2",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.08875430020022317,
+   "ci95": [
+    -0.11574906923684956,
+    -0.04627598155868468
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night3",
+   "a": "M4",
+   "b": "M3",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.3607480335834817,
+   "ci95": [
+    -0.37226857593920804,
+    -0.35224529784208247
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_day1",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.030271016611679136,
+   "ci95": [
+    -0.07742626794856067,
+    0.03850400634755975
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night1",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.06682302220105925,
+   "ci95": [
+    -0.07248900872297717,
+    -0.06089953324581478
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night2",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.1995636579962965,
+   "ci95": [
+    -0.20428676924529018,
+    -0.19515508444147064
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night3",
+   "a": "M3",
+   "b": "M2",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 0.5325326410842072,
+   "ci95": [
+    0.41753544258038383,
+    0.653030400947033
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_day1",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 0.5602426772559369,
+   "ci95": [
+    0.5087618392846711,
+    0.6085857626051067
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night1",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": 1.2734527116037466,
+   "change_percent": 257.31684086144526,
+   "log_ratio_blocks": 3.121470806053482,
+   "ci95": [
+    3.0561788610386844,
+    3.150841452300111
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night2",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 1.5221334969956632,
+   "ci95": [
+    1.4626630328550754,
+    1.6337681064986107
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night3",
+   "a": "M3",
+   "b": "M0",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 1.2395538491700913,
+   "ci95": [
+    1.2112547657465609,
+    1.2566762059606573
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_day1",
+   "a": "IAE",
+   "b": "M3",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.19912095632069424,
+   "ci95": [
+    -0.2260681961846762,
+    -0.1573685936940608
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night1",
+   "a": "IAE",
+   "b": "M3",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.6622394734573532,
+   "ci95": [
+    -0.6839403107140002,
+    -0.6153612819772633
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night2",
+   "a": "IAE",
+   "b": "M3",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.9777565590595346,
+   "ci95": [
+    -1.067070146789414,
+    -0.8437668560584879
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night3",
+   "a": "IAE",
+   "b": "M3",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.1972439384743169,
+   "ci95": [
+    -0.20784882388287793,
+    -0.17848724549228306
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_day1",
+   "a": "M5",
+   "b": "M4",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": -0.008013287645496666,
+   "ci95": [
+    -0.009265847243772754,
+    -0.007332397256029112
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night1",
+   "a": "M5",
+   "b": "M4",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 0.04064441034879445,
+   "ci95": [
+    0.03835640934265756,
+    0.04183963624061936
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night2",
+   "a": "M5",
+   "b": "M4",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 0.0030634501362977753,
+   "ci95": [
+    0.002227516910297087,
+    0.004428832958902695
+   ]
+  },
+  {
+   "stratum": "car",
+   "condition": "nominal",
+   "sequence": "outdoor_night3",
+   "a": "M5",
+   "b": "M4",
+   "log_ratio": 0.0,
+   "change_percent": 0.0,
+   "log_ratio_blocks": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

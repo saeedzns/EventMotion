@@ -1,0 +1,119 @@
+{
+ "created": "2026-12-30T19:37:14+00:00",
+ "status": "frozen",
+ "run_commit": "ab4c6ba592659f400e1ad8d01de96140e5bcb15a",
+ "analysis_commit": "ab4c6ba592659f400e1ad8d01de96140e5bcb15a",
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pandas": "3.1.2",
+   "numba": "0.68.1",
+   "opencv-python-headless": "5.1.0.95",
+   "matplotlib": "3.11.2",
+   "PyYAML": "6.0.5"
+  },
+  "code_commit": "ab4c6ba592659f400e1ad8d01de96140e5bcb15a"
+ },
+ "profiling_environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pandas": "3.1.2",
+   "numba": "0.68.1",
+   "opencv-python-headless": "5.1.0.95",
+   "matplotlib": "3.11.2",
+   "PyYAML": "6.0.5"
+  },
+  "code_commit": "ab4c6ba592659f400e1ad8d01de96140e5bcb15a",
+  "threads": 1
+ },
+ "configuration_sha256": {
+  "configs/benchmark.yaml": "dba39166cf1d3af4c47c4910195e747f50f749566e04c12950d47e67a6a6fd37",
+  "configs/models_frozen.json": "a6679ff30a8af1c6c59dc14ba720d002fdea8ddcd4b7866f0e712e56bb956738",
+  "data/manifests/sequences.json": "978df2493422113d44ab3e08cfbb3d73dee92711e1a9ebc608b891d0c9cb455a"
+ },
+ "settings_hash": "0a11b9c56790e03e80f2bbd270c89b83adf10513f76addd95f85d47e74f0faac",
+ "plan_hash": "a037b7f7aac29f725e5d7dcbef0a1846261022fe37cf68ca7a153eec7a34334d",
+ "jobs": 432,
+ "runs": 1698,
+ "runs_with_software_error": 0,
+ "diverged_runs": 50,
+ "failed_runs": 349,
+ "excluded_runs": 0,
+ "datasets": {
+  "hexacopter": {
+   "sequences": [
+    "indoor_flying2",
+    "indoor_flying3"
+   ],
+   "init_inv_depth": 0.7,
+   "real": true
+  },
+  "car": {
+   "sequences": [
+    "outdoor_day1",
+    "outdoor_night1",
+    "outdoor_night2",
+    "outdoor_night3"
+   ],
+   "init_inv_depth": 0.15,
+   "real": true
+  },
+  "synthetic": {
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112
+   ],
+   "init_inv_depth": 0.7,
+   "real": false
+  }
+ },
+ "replicates": 3,
+ "bootstrap_seed": 0,
+ "files": {
+  "blocks.json": "e8cb45b37ff78a8131b2af6c057494d316658753b2d623a5eb8fc5a33891e7d1",
+  "flow_summary.csv": "91c7aa550e0cb5feb76cb84709a240f8e30a7405d6d5d10cc6095a220d663d15",
+  "flow_windows.csv": "94759d903c35d87878fb1fc4a338516116f309718c53ae5dcdc4f28bc054615f",
+  "runs.csv": "91224b67da74437043d73854bbea56be38a80e75fa92da61477424749377d2d5",
+  "series/car__outdoor_day1__nominal__r0.npz": "5aab055ae9d76bb0faa17b2b8ed0a37e8f134b56b9144101e7449beed4396709",
+  "series/car__outdoor_night1__nominal__r0.npz": "f8a25d6706f93a40db4b72bcd6c80530b3eefd263fd63bb6f0573ba5764b987c",
+  "series/car__outdoor_night2__nominal__r0.npz": "9b10ad67f5741d87b052d0555ced2a656a18f934650f8fe51512298c7ea58eaf",
+  "series/car__outdoor_night3__nominal__r0.npz": "acb1cdb0738135129321f17edab5cebc0cf9424450ca5275c9b94dd6293cbe9d",
+  "series/hexacopter__indoor_flying2__burst__r0.npz": "94b010fa2dc9cd6cf28c6995b4e69c656151b32be73ff9291f7f9fa648a03f7e",
+  "series/hexacopter__indoor_flying2__nominal__r0.npz": "5452b8b607b380f2205a65a1784c43923fe21377aeaf1bce6f8f25bf953276c7",
+  "series/hexacopter__indoor_flying2__outage_2s__r0.npz": "c59d105ca79cd31d2c097b16b6b97ea091d6f586896c74684e3504f9e4741653",
+  "series/hexacopter__indoor_flying3__burst__r0.npz": "948d325f1240bf3c8874a809458e8c80fa7133715397768e5c3a614381f3c481",
+  "series/hexacopter__indoor_flying3__nominal__r0.npz": "57fdfcb227ec37e1b7290c87adf2c3cf281848f0e43d60a96fc1750446e92f20",
+  "series/hexacopter__indoor_flying3__outage_2s__r0.npz": "16a30ba211b15c975a6c2e2167816e6f4ee6fe9da4d73ed31e868125314c9a2d",
+  "series/synthetic__101__burst__r0.npz": "467796b8fefe16935f070701f8fbfc6ac2f76180409dc3b6ddf080388edf784c",
+  "series/synthetic__101__nominal__r0.npz": "13515b11e7999fd181ab889cd0d7d97cbbdf4a7f68959bbae50209d86e796d71",
+  "series/synthetic__102__burst__r0.npz": "a7daea43b3299fd81c1ba9f521b903ae4efa8304f24dbd4edf24203755dad718",
+  "series/synthetic__102__nominal__r0.npz": "d8744f1690a37e106ca6efa2dc294bb199690e1147e0a55f1d55fb570a9094b5",
+  "statistics.json": "13b21a588c60a7b0cc17086ab0615cf14cb5c27b22debb572e7a9aa1cd0a1ab3",
+  "timing.csv": "3c41ae2b5b6c1dc1eae8ef9890b78786fe1f8f64dcfb0a57bbe3e98fae8ffcd0"
+ },
+ "history": [
+  {
+   "created": "2026-12-30T19:29:29+00:00",
+   "superseded_because": "Amendment 1.1: filter timing was measured from a mid-flight start in which two filters broke down; accuracy runs unchanged",
+   "runs_sha256": "91224b67da74437043d73854bbea56be38a80e75fa92da61477424749377d2d5"
+  }
+ ]
+}
