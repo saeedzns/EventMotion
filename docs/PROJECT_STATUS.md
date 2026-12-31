@@ -21,7 +21,7 @@ Version 1.0.0, 30 December 2026.
 |---|---|
 | Fresh clone, installation, lint, tests, smoke test | passed on Python 3.11 and 3.13 (112 tests each) |
 | Level 2 of `reproducibility.md` (download, conversion, nominal runs of indoor flying 2) | checksums identical; all 54 estimator runs within 0.0003 % of the frozen velocity error, on the same machine type |
-| GitHub Actions | **not confirmed.** Runs had been queued without a runner since 18:45 UTC on 30 December 2026. The steps of the workflow were run by hand instead (first row). Current state: [Actions page](https://github.com/saeedzns/EventMotion/actions) |
+| GitHub Actions | passed on both branches with Python 3.11 and 3.13: `main` at [`4cdba5b`](https://github.com/saeedzns/EventMotion/actions/runs/52836134130), development at [`04d32fd`](https://github.com/saeedzns/EventMotion/actions/runs/52836128146). Runs were delayed by a GitHub incident on 30 December 2026. Four earlier development commits failed; see `MILESTONE_LOG.md` |
 | Container image | `Dockerfile` provided, **not built**: no Docker daemon in the development environment |
 | Tag and GitHub release `v1.0.0` | **not published**: the development session has no permission for tags or releases. The owner can create them from `main` with `RELEASE_NOTES_v1.0.0.md` |
 

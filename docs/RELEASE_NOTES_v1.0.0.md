@@ -13,4 +13,4 @@ First release.
 
 **Main result:** the primary hypothesis is not supported. The adaptive filter changed velocity error by -30 % (95 % interval -38 % to +8 %) and +17 % (-2 % to +41 %) on two real flights, and had about twice the error on 12 synthetic recordings.
 
-Results have not been independently reviewed. Continuous integration on GitHub had not started when this release was created; the same steps passed locally on Python 3.11 and 3.13.
+Results have not been independently reviewed. Continuous integration passed on both branches with Python 3.11 and 3.13.
