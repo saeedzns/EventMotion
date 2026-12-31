@@ -51,4 +51,4 @@ All work was done by an AI assistant following the owner's written brief. Times 
 * **Outstanding:** all learning activities of the owner.
 
 ## M11 Final verification and publication
-* **Work:** audit (`FINAL_AUDIT.md`), test of a fresh clone, merge into `main`. **Blocked:** tag and GitHub release (no permission). **CI:** passed on both branches. Four intermediate development commits failed (`a07d7a6`: two lint errors; `ab4c6ba`, `d704514`, `12a9d20`: links to figures and results that were not yet committed). **Result:** see `PROJECT_STATUS.md`.
+* **Work:** audit (`FINAL_AUDIT.md`), test of a fresh clone, merge into `main`. Tag and GitHub release `v1.0.0` published by the owner (the development session had no permission). **CI:** passed on both branches. Four intermediate development commits failed (`a07d7a6`: two lint errors; `ab4c6ba`, `d704514`, `12a9d20`: links to figures and results that were not yet committed). **Result:** see `PROJECT_STATUS.md`.
